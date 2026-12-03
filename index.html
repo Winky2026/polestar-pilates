@@ -880,7 +880,7 @@ body[data-active-tab="notesStudy"] .nav,body.assessment-detail-open .nav{display
  #matrixTable .matrix-entry{grid-template-columns:minmax(0,1fr) 40px;align-items:center}
  #matrixTable .matrix-tool.matrix-speak{min-height:40px!important;width:40px;border-radius:10px;margin:0}
 }
-</style><style>.category-suggestion{margin-top:12px;padding:10px 12px;background:#fff9e9;border-radius:8px;font-size:13px;line-height:1.65}.category-suggestion summary{cursor:pointer}.category-suggestion p{white-space:pre-wrap;color:#777;font-size:12px;margin:10px 0 0}</style><meta name="theme-color" content="#f6f5f0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-180.png"><meta name="polestar-build" content="76b2b1672a3b"></head><body class="web-guest"><div class="wrap">
+</style><style>.category-suggestion{margin-top:12px;padding:10px 12px;background:#fff9e9;border-radius:8px;font-size:13px;line-height:1.65}.category-suggestion summary{cursor:pointer}.category-suggestion p{white-space:pre-wrap;color:#777;font-size:12px;margin:10px 0 0}</style><meta name="theme-color" content="#f6f5f0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-180.png"><meta name="polestar-build" content="88c77e6279a5"></head><body class="web-guest"><div class="wrap">
 <header><div class="brand">普拉提动作库 <small>POLESTAR PILATES</small></div><div class="tools"><button type="button" id="variantToggle" class="variant-toggle" aria-pressed="true">显示变式</button><button id="soundToggle" class="sound-toggle" aria-label="静音" title="静音"></button><button id="saveGame" class="primary">存档</button><button id="loadGame">读档</button><button id="toolsToggle" aria-label="更多功能" aria-expanded="false">⋯</button><button id="portable" class="mobile-secondary">保存随身 HTML</button><button id="checkUpdate" class="mobile-secondary" hidden>检查更新</button><button id="helpOpen" class="mobile-secondary" aria-label="使用说明">?</button></div></header><div id="updateStatus" hidden role="status" aria-live="polite"><div class="inline"><strong id="updateMessage"></strong><span id="updateDetail"></span></div><progress id="updateProgress" max="100" aria-label="更新下载进度"></progress></div><p id="exportDestination" class="muted" style="font-size:11px;text-align:right;margin-top:6px" hidden></p>
 <div class="intro"><div><h1>动作练习</h1></div></div>
 <div id="folderBar" class="folder-bar" hidden><span id="folderHint">首次选择桌面的“普拉提动作库备份”文件夹，即可直接读写进度。</span><button id="chooseFolder">连接存档文件夹</button></div><div id="storageWarning" class="notice" hidden></div>
@@ -11598,7 +11598,7 @@ window.polestarAssessments={
 /* 动作选择抽屉 */
 #notesPickerDialog{border-radius:24px 24px 0 0!important;background:#fff!important}
 #notesPickerDialog .notes-picker-header{background:#faf9f5;padding:14px 18px;border-bottom:1px solid rgba(31,41,38,.09)}
-</style><script data-notes-build id="notesDataset" type="application/json">{"url": "./assets/43fa7e4a135844b86b57d8ba.json"}</script><script data-notes-build>(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.PolestarNotesCore=factory();})(typeof globalThis!=='undefined'?globalThis:this,function(){
+</style><script data-notes-build id="notesDataset" type="application/json">{"url": "./assets/c4bd7e62625560a951528bc3.json"}</script><script data-notes-build>(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.PolestarNotesCore=factory();})(typeof globalThis!=='undefined'?globalThis:this,function(){
 'use strict';
 const normalize=value=>String(value??'').normalize('NFKC').toLowerCase().replace(/[–—]/g,'-').replace(/⁄/g,'/').replace(/(\d)\.(?=\d)/g,'$1\u0001').replace(/-(?=\d)/g,'\u0002').replace(/[\s，,。.!！?？:：;；、()（）\-]/g,'').replace(/\u0001/g,'.').replace(/\u0002/g,'-');
 function hasAnswer(question,value){return question.type==='fill'?!!String(value??'').trim():Array.isArray(value)&&value.length>0;}
@@ -11950,19 +11950,43 @@ function textbookLevel(entry){
 function filtered(){const levels=selectedFilter('notesLevel'),apps=selectedFilter('notesApparatus');return core.filter(data.entries.filter(e=>(!levels.length||levels.includes(textbookLevel(e)))&&(!apps.length||apps.includes(e.apparatus))&&(!saved.review||saved.attempts[e.id]?.correct<saved.attempts[e.id]?.total)),{search:el('notesSearch').value});}
 function renderList(){localStatus();syncSearchClear();updatePickerLabel();positionNotesList();const list=el('notesList');list.replaceChildren();const entries=filtered();if(!entries.length){list.append(make('p','没有匹配的动作','notes-empty'));return;}for(const entry of entries){const button=make('button');button.type='button';const action=DATA.actions.find(a=>a.id===entry.actionId);if(action){const preview=make('div',undefined,'notes-thumb');preview.setAttribute('aria-label',entry.name+' 裁剪动作图');preview.append(artwork(action));button.append(preview);}const label=make('div',undefined,'notes-list-label');label.append(make('strong',studyEntryTitle(entry)));button.append(label);button.setAttribute('aria-current',String(entry.id===saved.current));const attempt=saved.attempts[entry.id];label.append(make('span',[textbookLevel(entry)||entry.level,appNames[entry.apparatus]||entry.apparatus,saved.read[entry.id]?'已读':'',attempt?`${attempt.correct}/${attempt.total} · 考过${saved.history[entry.id]?.length||1}次 · 错${attempt.total-attempt.correct}题`:''].filter(Boolean).join(' · ')));button.onclick=()=>{root.classList.remove('mobile-list-view');saved.current=entry.id;if(saved.review)saved.sessions[entry.id]={answers:{},checked:[],submitted:false};quizOpen=false;showMobileResults=false;if(picker.open)picker.close();persist();render();if(smallScreen.matches)el('notesDetail').scrollIntoView({block:'start',behavior:'smooth'});};list.append(button);}}
 function formatPassportText(text){
- const cleanText=String(text||'').replace(/【老师明确】/g,'');
+ const cleanText=String(text||'');
  const frag=document.createDocumentFragment();
- const re=/(【(?:综合推导|待确认)】)/g;
+ const re=/(【(?:老师明确|综合推导|待确认)】)/g;
  let last=0,m;
  while((m=re.exec(cleanText))!==null){
   if(m.index>last)frag.append(document.createTextNode(cleanText.slice(last,m.index)));
   const tag=m[1],span=make('span',tag,'passport-evidence-tag');
-  span.dataset.kind=tag==='【综合推导】'?'derived':'pending';
+  span.dataset.kind=tag==='【综合推导】'?'derived':tag==='【老师明确】'?'teacher':'pending';
   frag.append(span);
   last=m.index+tag.length;
  }
  if(last<cleanText.length)frag.append(document.createTextNode(cleanText.slice(last)));
  return frag;
+}
+// 研读卡统一导航：仅使用数据中核实过的唯一目标，并保存展开状态与返回位置。
+function passportSnapshot(entry,button){
+ const article=el('notesDetail');
+ return {from:'notesStudy',label:entry.name,entryId:entry.id,actionId:entry.actionId,scrollY:window.scrollY,queue:window.__studyQueue||null,
+  classroomFullOpen:!!article.querySelector('[data-classroom-full]')?.open,
+  classroomBranch:Array.from(article.querySelectorAll('.classroom-map-branch')).findIndex(b=>b.getAttribute('aria-expanded')==='true'),
+  classroomReaderScroll:article.querySelector('#classroomMapReader .classroom-map-reader-body')?.scrollTop||0,
+  focusTarget:button?.dataset.passportTarget||null};
+}
+function passportTargetButton(label,target,entry){
+ let kind,id;
+ if(target?.assessmentName){const assessment=window.polestarAssessments?.findByName?.(target.assessmentName);if(assessment){kind='assessment';id=String(assessment.id);}}
+ else if(target?.actionId){const action=DATA.actions.find(a=>String(a.id)===String(target.actionId));if(action){kind='action';id=String(action.identityAliasOf||action.id);}}
+ if(!kind)return null;
+ const button=make('button',label,'passport-assess-link');
+ button.type='button';button.dataset.passportTarget=kind+':'+id;button.dataset.passportTargetId=id;
+ button.title='查看 '+label+' 详情';
+ button.onclick=async()=>{
+  window.polestarNav?.push(passportSnapshot(entry,button));
+  if(kind==='assessment')window.polestarAssessments.openById(id,{pushNav:false});
+  else {await window.polestarNotes.openAction(id);window.scrollTo({top:0,behavior:'instant'});}
+ };
+ return button;
 }
 function renderPassportCard(entry,container){
  const passport=data?.passports?.[String(entry.actionId)];
@@ -11981,6 +12005,7 @@ function renderPassportCard(entry,container){
   ['器械',passport.apparatus],
   ['教材页码',passport.textbookPage],
   ['课程日期',passport.courseDate],
+  ['课堂来源',passport.sourceTitle],
   ['难度',passport.difficulty],
   ['分类',passport.category],
   ['运动链',passport.chain],
@@ -12051,19 +12076,8 @@ function renderPassportCard(entry,container){
     td.dataset.label=colLabel;
     const rawCell=rowData[idx]||'';
     if(idx===0){
-     const matched=window.polestarAssessments?.findByName?.(String(rawCell).replace(/【[^】]+】/g,'').trim());
-     if(matched){
-      const jumpBtn=make('button',undefined,'passport-assess-link');
-      jumpBtn.type='button';
-      jumpBtn.append(formatPassportText(rawCell));
-      jumpBtn.title='查看 '+matched.name+' 评估详情';
-      jumpBtn.onclick=()=>{
-       window.polestarNav?.push({from:'notesStudy',label:entry.name,entryId:entry.id,actionId:entry.actionId,scrollY:window.scrollY,queue:window.__studyQueue||null});
-       window.polestarAssessments.openById(matched.id,{pushNav:false});
-      };
-      td.append(jumpBtn);
-      return;
-     }
+     const button=passportTargetButton(rawCell,rowData[3],entry);
+     if(button){td.append(button);return;}
     }
     td.append(formatPassportText(rawCell));
    });
@@ -12083,16 +12097,10 @@ function renderPassportCard(entry,container){
      flow.append(arrow);
     }
     const isCurrent=step.actionId&&String(step.actionId)===String(entry.actionId);
-    const hasLink=step.actionId&&!isCurrent&&(validIds.has(String(step.actionId))||validIds.has(Number(step.actionId)));
-    const node=hasLink?make('button',undefined,'passport-flow-node is-link'):make('div',undefined,'passport-flow-node');
-    if(hasLink){
-     node.type='button';
-     node.onclick=()=>{
-      window.polestarNav?.push({from:'notesStudy',label:entry.name,entryId:entry.id,actionId:entry.actionId,scrollY:window.scrollY,queue:window.__studyQueue||null});
-      window.polestarNotes.openAction(String(step.actionId));
-      window.scrollTo({top:0,behavior:'instant'});
-     };
-    }
+    const jump=!isCurrent?passportTargetButton(step.name,{actionId:step.actionId},entry):null;
+    const node=jump||make('div',undefined,'passport-flow-node');
+    node.className='passport-flow-node'+(jump?' is-link':'');
+    if(jump)node.replaceChildren();
     if(isCurrent)node.classList.add('is-current');
     node.append(make('strong',step.name),make('span',step.level,'passport-flow-level'));
     flow.append(node);
@@ -12118,10 +12126,18 @@ function renderPassportCard(entry,container){
    ['动作名称及器械','关联逻辑','关键差异'].forEach((colLabel,idx)=>{
     const td=tr.insertCell();
     td.dataset.label=colLabel;
+    if(idx===0){
+     const button=passportTargetButton(rowData[0],rowData[3],entry);
+     if(button){td.append(button);return;}
+    }
     td.append(formatPassportText(rowData[idx]||''));
    });
   }
   s6.append(table);
+  if(passport.unresolvedReferences?.length){
+   const pending=make('details',undefined,'passport-subblock');pending.append(make('summary','尚未核实的名称及课堂限制'));
+   for(const text of passport.unresolvedReferences){const p=make('p');p.append(formatPassportText(text));pending.append(p);}s6.append(pending);
+  }
  }
 
  // 07｜难度调节与纠错
@@ -12242,12 +12258,13 @@ function renderClassroomMap(entry,note){
  stage.append(lines,hub,...branches.map(({button})=>button));
  viewport.append(stage);
  section.append(make('h4','课堂笔记'),make('div',note.source,'classroom-map-source'),tools,viewport,reader);
- if([90,117,114,138].includes(Number(entry.actionId))){
+ if(note.sections?.length){
   const full=make('details',undefined,'classroom-map-reader');
+  full.dataset.classroomFull='true';
   const summary=make('summary','完整课堂笔记','classroom-map-reader-head');
   const content=make('div',undefined,'classroom-map-reader-body');
   content.style.maxHeight='none';
-  content.append(make('p',note.body));
+  content.append(make('p',note.body||note.sections.map(([heading,text])=>heading+'\n'+text).join('\n\n')));
   full.append(summary,content);
   section.append(full);
  }
@@ -13005,7 +13022,12 @@ window.polestarNotes={async openPracticeAction(actionId){closeEquipment();if(hos
  saved.current=snap.entryId;saved.review=false;saved.mode='memory';quizOpen=false;
  tab('notesStudy',{keepStack:true,skipNotesOpen:true});
  render();
- requestAnimationFrame(()=>window.scrollTo({top:snap.scrollY||0,behavior:'instant'}));
+ const article=el('notesDetail'),full=article.querySelector('[data-classroom-full]');if(full)full.open=!!snap.classroomFullOpen;
+ if(Number.isInteger(snap.classroomBranch)&&snap.classroomBranch>=0){article.querySelectorAll('.classroom-map-branch')[snap.classroomBranch]?.click();const body=article.querySelector('#classroomMapReader .classroom-map-reader-body');if(body)body.scrollTop=snap.classroomReaderScroll||0;}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  const target=Array.from(article.querySelectorAll('[data-passport-target]')).find(button=>button.dataset.passportTarget===snap.focusTarget);
+  target?.focus({preventScroll:true});window.scrollTo({top:snap.scrollY||0,behavior:'instant'});
+ }));
 },async onOpen(){
  const isPlan=document.body.dataset.activeTab==='learningPlans';plansOpen=isPlan;plansPanel.hidden=!isPlan;const target=isPlan?planStatus:el('notesDetail');
  if(!isPlan)root.classList.remove('mobile-list-view');
