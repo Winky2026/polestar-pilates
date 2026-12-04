@@ -683,6 +683,18 @@ html,body{overscroll-behavior-y:none}
 .passport-flow-level{font-size:11.5px;color:var(--muted);white-space:normal;flex:0 1 45%;text-align:right;overflow-wrap:anywhere}
 .passport-flow-arrow{display:flex;align-items:center;gap:8px;padding:2px 10px;font-size:12.5px;color:var(--muted)}
 .passport-arrow-glyph{font-weight:700;color:var(--sun-dark);font-size:14px}
+.passport-prog-hub{display:grid;gap:10px;margin-bottom:10px}
+.passport-prog-group,.passport-prog-current,.passport-flow-card{padding:10px 12px;border-radius:14px;background:var(--surface,#fff);border:1px solid var(--line)}
+.passport-prog-current{background:var(--sun-light);border-color:var(--sun)}
+.passport-prog-current .passport-flow-node.is-current{background:#fff;border-color:var(--sun)}
+.passport-prog-heading{font-size:12px;font-weight:700;color:var(--muted);margin:0 0 8px;letter-spacing:.02em}
+.passport-prog-current .passport-prog-heading{color:var(--sun-dark)}
+.passport-prog-list{display:grid;gap:8px}
+.passport-prog-item{display:grid;gap:4px}
+.passport-prog-reason{display:flex;align-items:flex-start;gap:6px;padding:0 8px 2px;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.passport-prog-connector{display:flex;align-items:center;justify-content:center;gap:6px;padding:2px 0;font-size:12px;color:var(--muted)}
+.passport-prog-chains{display:grid;gap:10px;margin-bottom:10px}
+.passport-flow-card .passport-flow{margin-bottom:0}
 .passport-quote{margin:0 0 8px;padding:10px 12px;border-left:3px solid var(--sun);background:var(--surface-soft);border-radius:0 10px 10px 0}
 .passport-quote footer{margin-top:4px;font-size:12px;color:var(--muted)}
 .passport-quote-status,.passport-note{font-size:13px!important;color:var(--muted)!important}
@@ -880,7 +892,7 @@ body[data-active-tab="notesStudy"] .nav,body.assessment-detail-open .nav{display
  #matrixTable .matrix-entry{grid-template-columns:minmax(0,1fr) 40px;align-items:center}
  #matrixTable .matrix-tool.matrix-speak{min-height:40px!important;width:40px;border-radius:10px;margin:0}
 }
-</style><style>.category-suggestion{margin-top:12px;padding:10px 12px;background:#fff9e9;border-radius:8px;font-size:13px;line-height:1.65}.category-suggestion summary{cursor:pointer}.category-suggestion p{white-space:pre-wrap;color:#777;font-size:12px;margin:10px 0 0}</style><meta name="theme-color" content="#f6f5f0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-180.png"><meta name="polestar-build" content="c9ed2c3c7749"></head><body class="web-guest"><div class="wrap">
+</style><style>.category-suggestion{margin-top:12px;padding:10px 12px;background:#fff9e9;border-radius:8px;font-size:13px;line-height:1.65}.category-suggestion summary{cursor:pointer}.category-suggestion p{white-space:pre-wrap;color:#777;font-size:12px;margin:10px 0 0}</style><meta name="theme-color" content="#f6f5f0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-180.png"><meta name="polestar-build" content="31da25a248ff"></head><body class="web-guest"><div class="wrap">
 <header><div class="brand">普拉提动作库 <small>POLESTAR PILATES</small></div><div class="tools"><button type="button" id="variantToggle" class="variant-toggle" aria-pressed="true">显示变式</button><button id="soundToggle" class="sound-toggle" aria-label="静音" title="静音"></button><button id="saveGame" class="primary">存档</button><button id="loadGame">读档</button><button id="toolsToggle" aria-label="更多功能" aria-expanded="false">⋯</button><button id="portable" class="mobile-secondary">保存随身 HTML</button><button id="checkUpdate" class="mobile-secondary" hidden>检查更新</button><button id="helpOpen" class="mobile-secondary" aria-label="使用说明">?</button></div></header><div id="updateStatus" hidden role="status" aria-live="polite"><div class="inline"><strong id="updateMessage"></strong><span id="updateDetail"></span></div><progress id="updateProgress" max="100" aria-label="更新下载进度"></progress></div><p id="exportDestination" class="muted" style="font-size:11px;text-align:right;margin-top:6px" hidden></p>
 <div class="intro"><div><h1>动作练习</h1></div></div>
 <div id="folderBar" class="folder-bar" hidden><span id="folderHint">首次选择桌面的“普拉提动作库备份”文件夹，即可直接读写进度。</span><button id="chooseFolder">连接存档文件夹</button></div><div id="storageWarning" class="notice" hidden></div>
@@ -11598,158 +11610,7 @@ window.polestarAssessments={
 /* 动作选择抽屉 */
 #notesPickerDialog{border-radius:24px 24px 0 0!important;background:#fff!important}
 #notesPickerDialog .notes-picker-header{background:#faf9f5;padding:14px 18px;border-bottom:1px solid rgba(31,41,38,.09)}
-</style><script data-notes-build id="notesDataset" type="application/json">{"url": "./assets/15413a199eea712fdf40cd55.json"}</script><script data-notes-build>(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.PolestarNotesCore=factory();})(typeof globalThis!=='undefined'?globalThis:this,function(){
-'use strict';
-const normalize=value=>String(value??'').normalize('NFKC').toLowerCase().replace(/[–—]/g,'-').replace(/⁄/g,'/').replace(/(\d)\.(?=\d)/g,'$1\u0001').replace(/-(?=\d)/g,'\u0002').replace(/[\s，,。.!！?？:：;；、()（）\-]/g,'').replace(/\u0001/g,'.').replace(/\u0002/g,'-');
-function hasAnswer(question,value){return question.type==='fill'?!!String(value??'').trim():Array.isArray(value)&&value.length>0;}
-function grade(question,value){
- if(!hasAnswer(question,value))return {answered:false,correct:false};
- if(question.type==='fill')return {answered:true,correct:(question.accepted||[]).some(answer=>normalize(answer)===normalize(value))};
- const given=[...new Set(value)].sort(),expected=[...question.correct].sort();
- return {answered:true,correct:given.length===expected.length&&given.every((id,index)=>id===expected[index])};
-}
-function gradeExam(questions,answers){const results=questions.map(q=>({id:q.id,...grade(q,answers[q.id])}));const correct=results.filter(r=>r.correct).length;return {results,total:questions.length,correct,answered:results.filter(r=>r.answered).length,percent:questions.length?Math.round(correct/questions.length*100):0};}
-function filter(entries,{level='',apparatus='',search=''}={}){const query=normalize(search);return entries.filter(entry=>(!level||entry.level===level)&&(!apparatus||entry.apparatus===apparatus)&&(!query||normalize(entry.name).includes(query)));}
-function validSaved(source,entries){
- const ids=new Set(entries.map(e=>e.id)),result={current:entries[0]?.id||'',mode:'memory',read:{},attempts:{},sessions:{},history:{},review:false,plans:[],deletedPlans:{},equipmentLog:{},studyTime:{}};
- if(!source||typeof source!=='object')return result;
- result.studyTime=mergeStudyTime(source.studyTime,{});
- for(const [id,row] of Object.entries(source.equipmentLog||{})){
-  if(!/^(beginner|intermediate|advanced)-[0-9]+(?:-climb)?$/.test(id)||!row||typeof row!=='object')continue;
-  const events=new Map();
-  for(const e of Array.isArray(row.events)?row.events:[]){if(!e||typeof e.id!=='string'||!e.id||typeof e.at!=='string'||!Number.isFinite(Date.parse(e.at)))continue;events.set(e.id,{id:e.id,at:e.at,updatedAt:typeof e.updatedAt==='string'?e.updatedAt:e.at,note:typeof e.note==='string'?e.note:'',practice:e.practice===true,active:e.active===true,...(e.deleted===true?{deleted:true}:{})});}
-  result.equipmentLog[id]={spring:typeof row.spring==='string'?row.spring:'',updatedAt:typeof row.updatedAt==='string'?row.updatedAt:'',events:[...events.values()]};
- }
- for(const [id,at] of Object.entries(source.deletedPlans||{}))if(typeof at==='string'&&Number.isFinite(Date.parse(at)))result.deletedPlans[id]=at;
- for(const plan of Array.isArray(source.plans)?source.plans:[]){if(!plan||result.deletedPlans[plan.id]||typeof plan.id!=='string'||typeof plan.name!=='string'||!validDay(plan.start)||!validDay(plan.deadline)||plan.deadline<plan.start)continue;result.plans.push({id:plan.id,name:plan.name.slice(0,60),start:plan.start,deadline:plan.deadline,scheduleHistory:(Array.isArray(plan.scheduleHistory)?plan.scheduleHistory:[]).filter(d=>validDay(d.date)&&Array.isArray(d.ids)).map(d=>({date:d.date,ids:d.ids.filter(id=>ids.has(id))})),scheduleDate:validDay(plan.scheduleDate)?plan.scheduleDate:'',schedule:(Array.isArray(plan.schedule)?plan.schedule:[]).filter(d=>validDay(d.date)&&Array.isArray(d.ids)).map(d=>({date:d.date,ids:d.ids.filter(id=>ids.has(id))})),ids:[...new Set(Array.isArray(plan.ids)?plan.ids:[])].filter(id=>ids.has(id)),read:Object.fromEntries(Object.entries(plan.read||{}).filter(([id,v])=>ids.has(id)&&typeof v==='string')),tested:Object.fromEntries(Object.entries(plan.tested||{}).filter(([id,v])=>ids.has(id)&&typeof v==='string'))});}
- if(ids.has(source.current))result.current=source.current;
- result.review=source.review===true;
- if(['memory','exam'].includes(source.mode))result.mode=source.mode;
- for(const [id,value] of Object.entries(source.read||{}))if(ids.has(id)&&value===true)result.read[id]=true;
- for(const [id,value] of Object.entries(source.attempts||{}))if(ids.has(id)&&value&&Number.isInteger(value.correct)&&Number.isInteger(value.total)&&value.total>=0&&value.correct>=0&&value.correct<=value.total&&typeof value.at==='string')result.attempts[id]={correct:value.correct,total:value.total,at:value.at};
- for(const entry of entries){
-  const questions=new Set(entry.questions.map(q=>q.id));
-  result.history[entry.id]=(Array.isArray(source.history?.[entry.id])?source.history[entry.id]:[]).filter(x=>x&&Number.isInteger(x.correct)&&Number.isInteger(x.total)&&x.correct>=0&&x.correct<=x.total&&typeof x.at==='string').map(x=>({...x,wrongIds:(Array.isArray(x.wrongIds)?x.wrongIds:[]).filter(id=>questions.has(id))}));
-  if(!result.history[entry.id].length&&result.attempts[entry.id])result.history[entry.id].push({...result.attempts[entry.id],wrongIds:[],legacy:true});
-  const saved=source.sessions?.[entry.id];if(!saved||typeof saved!=='object')continue;
-  const session={answers:{},checked:[],submitted:saved.submitted===true,practiceRecorded:saved.practiceRecorded===true};
-  for(const question of entry.questions){const answer=saved.answers?.[question.id];if(question.type==='fill'){if(typeof answer==='string')session.answers[question.id]=answer.slice(0,300);}else if(Array.isArray(answer))session.answers[question.id]=[...new Set(answer)].filter(id=>question.options.some(option=>option.id===id));if(Array.isArray(saved.checked)&&saved.checked.includes(question.id))session.checked.push(question.id);}
-  session.order=Array.isArray(saved.order)?[...new Set(saved.order)].filter(id=>questions.has(id)):[];result.sessions[entry.id]=session;
- }
- return result;
-}
-
-function mergeLegacyNotes(remote,legacy,entries){
- const cloud=validSaved(remote,entries),local=validSaved(legacy,entries);
- const result={...cloud,deletedPlans:{...local.deletedPlans,...cloud.deletedPlans},read:{...local.read,...cloud.read},sessions:{...local.sessions,...cloud.sessions}};
- function firstTimes(a,b){const out={...a};for(const [id,at] of Object.entries(b)){if(!out[id]||(Date.parse(at)||Infinity)<(Date.parse(out[id])||Infinity))out[id]=at;}return out;}
- result.studyTime=mergeStudyTime(local.studyTime,cloud.studyTime);
- result.equipmentLog={...local.equipmentLog};
- for(const [id,row] of Object.entries(cloud.equipmentLog)){
-  const previous=result.equipmentLog[id];if(!previous){result.equipmentLog[id]=row;continue;}
-  const events=new Map(previous.events.map(e=>[e.id,e]));for(const e of row.events){const prior=events.get(e.id);if(!prior||Date.parse(e.updatedAt)>=Date.parse(prior.updatedAt))events.set(e.id,e);}
-  const latest=Date.parse(previous.updatedAt)>Date.parse(row.updatedAt)?previous:row;
-  result.equipmentLog[id]={...latest,events:[...events.values()].sort((a,b)=>Date.parse(a.at)-Date.parse(b.at))};
- }
- const plans=new Map(local.plans.map(p=>[p.id,p]));
- for(const p of cloud.plans){const old=plans.get(p.id);plans.set(p.id,old?{...p,read:firstTimes(old.read,p.read),tested:firstTimes(old.tested,p.tested),scheduleHistory:[...old.scheduleHistory,...p.scheduleHistory]}:p);}
- result.plans=[...plans.values()].filter(p=>!result.deletedPlans[p.id]);
- for(const entry of entries){const id=entry.id,history=[...(local.history[id]||[]),...(cloud.history[id]||[])];const seen=new Set();result.history[id]=history.filter(a=>{const key=JSON.stringify([a.at,a.correct,a.total,a.kind||'',a.wrongIds]);if(seen.has(key))return false;seen.add(key);return true;}).sort((a,b)=>(Date.parse(a.at)||0)-(Date.parse(b.at)||0));
- const a=local.attempts[id],b=cloud.attempts[id];if(a||b)result.attempts[id]=!b||a&&Date.parse(a.at)>Date.parse(b.at)?a:b;}
- return validSaved(result,entries);
-}
-
-// Highlight key verbs/states rather than whole sentences; breathing stays separate.
-function processHighlights(text){
- if(typeof text!=='string'||!text)return [];
- const colors=new Uint8Array(text.length);
- const words=["股骨大转子", "腹内斜肌", "腹外斜肌", "股四头肌", "腹横肌", "腹直肌", "背阔肌", "腘绳肌", "髂腰肌", "臀大肌", "臀中肌", "胸大肌", "胸小肌", "肱二头肌", "肱三头肌", "斜方肌", "前锯肌", "竖脊肌", "髋屈肌", "盆底肌", "肩胛骨", "肩胛", "肩关节", "髋关节", "膝关节", "肘关节", "腕关节", "踝关节", "骶髂关节", "颈椎", "胸椎", "腰椎", "脊柱", "脊椎", "骶骨", "尾骨", "坐骨", "耻骨", "髂骨", "股骨", "髌骨", "胫骨", "腓骨", "肱骨", "尺骨", "桡骨", "跖骨", "跟骨", "骨盆", "胸廓", "胸腔", "胸骨", "肋骨", "锁骨", "肩峰", "肩带", "肩膀", "肩部", "上臂", "前臂", "大臂", "小臂", "手臂", "手肘", "手腕", "手掌", "掌心", "手心", "手背", "手指", "指尖", "大腿", "小腿", "腿部", "膝盖", "腘窝", "脚踝", "脚掌", "前脚掌", "后脚掌", "脚跟", "脚尖", "脚趾", "脚底", "足底", "足弓", "足踝", "足跟", "足尖", "足趾", "足部", "腹部", "腹肌", "下腹", "小腹", "腰腹", "上背", "下背", "背部", "后背", "腰背", "腰部", "臀部", "臀肌", "髋部", "头顶", "头部", "后脑勺", "后脑", "下巴", "颈部", "脖子", "眼睛", "眼球", "眉心", "额头", "耳朵", "躯干", "上半身", "下半身", "上肢", "下肢", "四肢"];
- const cues=new RegExp('(?:双|两|单|左|右)?(?:'+words.sort((a,b)=>b.length-a.length).join('|')+'|手(?!法|段|册|机|术|柄|把)|脚(?!踏杆|杆|垫)|头(?!靠|垫|枕)|肩(?!靠|垫)|背(?!屈|伸)|胸|腰|髋|腿|膝|肘|腕|踝|颈|臂|肋)','g');
- for(const match of text.matchAll(cues))for(let i=match.index;i<match.index+match[0].length;i++)colors[i]=1;
- for(const match of text.matchAll(/吸气|吐气|呼气|呼吸|屏息|憋气/g))for(let i=match.index;i<match.index+match[0].length;i++)colors[i]=2;
- const ranges=[];for(let i=0;i<colors.length;){if(!colors[i]){i++;continue;}const start=i,color=colors[i];while(i<colors.length&&colors[i]===color)i++;ranges.push([start,i,color===2?'breath':'position']);}
- return ranges;
-}
-
-// Visual break positions; leave every source character and existing newline intact.
-function stepBreaks(text){
- if(typeof text!=='string'||!text)return [];
- const number='(?:[1-9]|1[0-9]|20|[一二三四五六七八九十]{1,3})';
- const marker=new RegExp('[①-⑳]|[（(]'+number+'[）)]|'+number+'[、.．）)](?![0-9])','g');
- return [...text.matchAll(marker)].map(m=>m.index).filter(index=>index>0&&!/(?:^|\n)[\t ]*$/.test(text.slice(0,index))&&!(/[0-9]/.test(text[index])&&(/[0-9]/.test(text[index-1])||(/[.．]/.test(text[index-1])&&/[0-9]/.test(text[index-2]||'')))));
-}
-function relatedLinks(text,entries){
- const fold=value=>String(value||'').normalize('NFKC').toLowerCase().replace(/[^a-z0-9\u3400-\u9fff]/g,'');
- const aliases=new Map(),add=(label,entry)=>{const key=fold(label);if(key.length<4)return;if(!aliases.has(key))aliases.set(key,[]);if(!aliases.get(key).some(e=>e.id===entry.id))aliases.get(key).push(entry);};
- for(const entry of entries){
-  const name=entry.name;add(name,entry);add(name.replace(/^Reformer\s+/i,''),entry);
-  if(/Long Box(?: Series)?:/i.test(name))add(name.split(':').slice(1).join(':'),entry);
-  if(/^Short Box Series$/i.test(name))add('Short Box',entry);
-  if(/^Roll Down Series$/i.test(name)){add('Roll Down',entry);if(entry.apparatus==='Trapeze Table')add('Roll Down (Trap)',entry);}
-  if(/Kneeling Arm Series/i.test(name)){add('Kneeling Arm Series',entry);add(name.replace(/^Reformer\s+/i,'').replace(/\s*-?\s*Facing\s*/i,' '),entry);}
-  if(/^Leg Spring Series (Supine|Sidelying)$/i.test(name))add('Leg Spring Series',entry);
-  if(/^Leg Spring Series Sidelying$/i.test(name))add('Leg Series Sidelying',entry);
-  if(/^Arm Series Facing (In|Out)/i.test(name)){add('Standing Arm Work',entry);add('Standing Arm Series',entry);add('Standing Arm',entry);add('Standing Arm Work '+name.slice('Arm Series '.length),entry);}
-  if(/^Swan$/i.test(name)&&entry.apparatus==='Trapeze Table')add('TT—Swan',entry);
-  if(/^Long Box:Swan$/i.test(name)&&entry.apparatus==='Reformer')add('Reformer—Swan',entry);
-  const fixed={'Rolldown/Reach':['Roll Down Reach'],'Back to Forward Series':['Back to Forward Bend'],'Footwork with Tower Bar':['Footwork TB','Trapeze Footwork with Tower Bar'],'Leg Circle':['Leg Circles'],'Book Opening':['Booking Opening'],'Frog Lying Flat & Single Leg Pump Supine':['Frog Lying Flat'],'Forward Lunge & Backward Stepdown':['Forward Lunge'],'Russian Split and Front Split':['Russian Split','Front Split'],'Long Stretch:Up、Down':['Long Stretch Series: Downstretch, Up-stretch'],'Side Lunge and Side ward Stepdown':['Side Lunge & Sideward Stepdown','Side Lunge&Sidew-ard Stepdown'],'Tendon Stretch and Gymnast':['Tendon Stretch & Gymnast']};
-  for(const alias of fixed[name]||[])add(alias,entry);
- }
- let compact='',positions=[];for(let i=0;i<text.length;i++){const letter=fold(text[i]);for(const char of letter){compact+=char;positions.push(i);}}
- const candidates=[];
- for(const [key,targets]of aliases){let from=0,index;while((index=compact.indexOf(key,from))!==-1){const start=positions[index],end=positions[index+key.length-1]+1;from=index+1;if(/[a-z0-9]/i.test(text[start-1]||'')||/[a-z0-9]/i.test(text[end]||''))continue;candidates.push({start,end,ids:targets.map(e=>e.id)});}}
- candidates.sort((a,b)=>(b.end-b.start)-(a.end-a.start)||a.start-b.start);const chosen=[];for(const candidate of candidates)if(!chosen.some(r=>candidate.start<r.end&&candidate.end>r.start))chosen.push(candidate);return chosen.sort((a,b)=>a.start-b.start);
-}
-function mergeStudyTime(a,b){const out={};for(const source of [a,b])for(const [day,row]of Object.entries(source||{})){if(!validDay(day)||!row||!Number.isSafeInteger(row.durationMs)||row.durationMs<0||row.durationMs>86400000||!Number.isFinite(Date.parse(row.updatedAt)))continue;if(!out[day]||Date.parse(row.updatedAt)>=Date.parse(out[day].updatedAt))out[day]={durationMs:row.durationMs,updatedAt:row.updatedAt};}return out;}
-function studyTimeSegments(start,end){const out={};if(!Number.isFinite(start)||!Number.isFinite(end)||end<=start)return out;let at=start;while(at<end){const date=new Date(at),day=localDay(date),boundary=new Date(at);boundary.setHours(24,0,0,0);const next=Math.min(end,boundary.getTime());if(next<=at)break;out[day]=(out[day]||0)+Math.round(next-at);at=next;}return out;}
-function localDay(date=new Date()){return date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0');}
-function validDay(value){return typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&!isNaN(Date.parse(value))&&new Date(value).toISOString().slice(0,10)===value;}
-function shiftDay(day,n){return new Date(Date.parse(day+'T00:00:00Z')+n*86400000).toISOString().slice(0,10);}
-function planSchedule(plan,today=localDay()){const remaining=plan.ids.filter(id=>!plan.read[id]);if(plan.scheduleDate===today&&Array.isArray(plan.schedule)){const days=plan.schedule.map(d=>({date:d.date,ids:d.ids.filter(id=>remaining.includes(id))}));return {remaining,overdue:today>plan.deadline,days,today:days.find(d=>d.date===today)?.ids||[]};}const overdue=today>plan.deadline,start=today<plan.start?plan.start:today,days=[];const count=Math.max(1,Math.min(731,Math.round((Date.parse(plan.deadline)-Date.parse(start))/86400000)+1));let cursor=0;for(let i=0;i<count&&cursor<remaining.length;i++){const quantity=Math.ceil((remaining.length-cursor)/(count-i)),ids=remaining.slice(cursor,cursor+quantity);days.push({date:shiftDay(start,i),ids});cursor+=quantity;}return {remaining,overdue,days,today:today<plan.start?[]:(days[0]?.ids||[])};}
-function completionDay(plan,id){if(!plan.read[id])return '';const at=Date.parse(plan.read[id]);return Number.isFinite(at)?localDay(new Date(at)):'';}
-function rememberSchedule(plan){plan.scheduleHistory??=[];for(const day of plan.schedule||[]){if(day.date>plan.scheduleDate)continue;const prior=plan.scheduleHistory.find(d=>d.date===day.date);if(prior)prior.ids=[...new Set([...prior.ids,...day.ids])];else plan.scheduleHistory.push({date:day.date,ids:[...day.ids]});}}
-function planDay(plan,date){const scheduled=[...(plan.scheduleHistory||[]),...(plan.schedule||[])].filter(d=>d.date===date).flatMap(d=>d.ids);const completed=Object.keys(plan.read).filter(id=>completionDay(plan,id)===date);return [...new Set([...scheduled,...completed])].map(id=>({id,completed:!!plan.read[id],completedOn:completionDay(plan,id),scheduled:scheduled.includes(id)}));}
-function practiceComplete(questions,current){return questions.length>0&&questions.every(q=>hasAnswer(q,current.answers[q.id])&&current.checked.includes(q.id));}
-return {mergeStudyTime,studyTimeSegments,mergeLegacyNotes,completionDay,rememberSchedule,planDay,practiceComplete,localDay,validDay,shiftDay,planSchedule,normalize,hasAnswer,grade,gradeExam,filter,validSaved,processHighlights,stepBreaks,relatedLinks};
-});
-
-(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.PolestarNotesNarration=factory();})(typeof globalThis!=='undefined'?globalThis:this,function(){
-'use strict';
-function create({createAudio,onChange=()=>{},beforePlay=()=>{},initialRate=1}){
- const rates=[.75,1,1.25,1.5,2];let playbackRate=rates.includes(Number(initialRate))?Number(initialRate):1;
- let audio=null,epoch=0,current={entryId:'',status:'idle',currentTime:0,duration:0,error:''};
- const state=()=>({...current,paused:!audio||audio.paused,playbackRate});
- const emit=()=>onChange(state());
- function setRate(value){const rate=Number(value);if(!rates.includes(rate))return false;playbackRate=rate;if(audio)audio.playbackRate=rate;emit();return true;}
- function stop(){epoch++;const previous=audio;audio=null;current={entryId:'',status:'idle',currentTime:0,duration:0,error:''};if(previous){previous.pause();previous.removeAttribute('src');previous.load();}emit();}
- function pause(){if(!audio)return;audio.pause();if(Number.isFinite(audio.currentTime))current.currentTime=Math.max(0,audio.currentTime);current.status='paused';emit();}
- async function toggle(entry){
-  if(audio&&current.entryId===entry.id&&current.status==='playing'){pause();return;}
-  if(current.status==='loading'&&current.entryId===entry.id)return;
-  const url=typeof entry.narration==='string'?entry.narration:entry.narration?.url;
-  if(!url){stop();current.error='此动作的朗读暂不可用。';current.status='error';emit();return;}
-  if(!audio||current.entryId!==entry.id||current.status==='error'){
-   stop();current.entryId=entry.id;current.duration=entry.narration?.duration||0;
-   try{audio=createAudio(url);audio.playbackRate=playbackRate;if('preservesPitch' in audio)audio.preservesPitch=true;if('webkitPreservesPitch' in audio)audio.webkitPreservesPitch=true;}catch{current.status='error';current.error='朗读暂时无法播放，请重试。';emit();return;}
-   const player=audio,token=epoch,active=()=>audio===player&&epoch===token;
-   for(const event of ['timeupdate','loadedmetadata','durationchange'])player.addEventListener(event,()=>{if(!active())return;current.currentTime=player.currentTime||0;if(Number.isFinite(player.duration)&&player.duration>0)current.duration=player.duration;emit();});
-   player.addEventListener('pause',()=>{if(!active()||!['playing','loading'].includes(current.status))return;if(Number.isFinite(player.currentTime))current.currentTime=Math.max(0,player.currentTime);current.status='paused';emit();});
-   player.addEventListener('ended',()=>{if(!active())return;current.status='ended';current.currentTime=current.duration;emit();});
-   player.addEventListener('error',()=>{if(!active())return;current.status='error';current.error='朗读暂时无法播放，请重试。';emit();});
-  }
-  const token=epoch,player=audio;
-  if(current.status==='ended')player.currentTime=0;
-  current.status='loading';current.error='';emit();
-  try{beforePlay();await player.play();if(epoch!==token||audio!==player){player.pause();return;}if(current.status==='error')return;current.status='playing';emit();}
-  catch{if(epoch!==token||audio!==player)return;current.status='error';current.error='朗读暂时无法播放，请重试。';emit();}
- }
- function sync(entryId,allowed=true){if(current.entryId&&(!allowed||current.entryId!==entryId))stop();}
- return {toggle,pause,stop,sync,state,setRate};
-}
-return {create};
-});
-
-(()=>{
+</style><script data-notes-build id="notesDataset" type="application/json">{"url": "./assets/15413a199eea712fdf40cd55.json"}</script><script data-notes-build>(()=>{
 'use strict';
 // 暂停考试/题目练习入口，保留题库和历史记录，恢复时改为 true。
 const notesAssessmentEnabled=false;
@@ -12088,27 +11949,86 @@ function renderPassportCard(entry,container){
   s4.append(table);
  }
 
- // 05｜直接升降阶
+ // 05｜直接升降阶（按降阶准备 / 当前动作 / 直接升阶分组，多步链独立成卡，保留全部节点与递进说明）
  if(passport.progressions?.length||passport.progressionNote){
   const s5=addSection('05','直接升降阶');
+  const buildFlowNode=(step,isCurrent)=>{
+   const jump=!isCurrent?passportTargetButton(step.name,{actionId:step.actionId},entry):null;
+   const node=jump||make('div',undefined,'passport-flow-node');
+   node.className='passport-flow-node'+(jump?' is-link':'');
+   if(jump)node.replaceChildren();
+   if(isCurrent)node.classList.add('is-current');
+   node.append(make('strong',step.name),make('span',step.level,'passport-flow-level'));
+   return node;
+  };
+  const downRoutes=[],upRoutes=[],chainRoutes=[];
+  const curId=String(entry.actionId);
   for(const route of (passport.progressions||[])){
-   const flow=make('div',undefined,'passport-flow');
-   route.forEach((step,idx)=>{
-    if(idx>0){
-     const arrow=make('div',undefined,'passport-flow-arrow');
-     arrow.append(make('span','↓','passport-arrow-glyph'),make('span',step.challenge||'进阶挑战','passport-arrow-label'));
-     flow.append(arrow);
+   if(route.length===2&&String(route[1]?.actionId)===curId)downRoutes.push(route);
+   else if(route.length===2&&String(route[0]?.actionId)===curId)upRoutes.push(route);
+   else chainRoutes.push(route);
+  }
+  if(downRoutes.length||upRoutes.length){
+   const hub=make('div',undefined,'passport-prog-hub');
+   const renderGroup=(heading,items,kind)=>{
+    const grp=make('div',undefined,'passport-prog-group');
+    grp.dataset.kind=kind;
+    grp.append(make('div',heading,'passport-prog-heading'));
+    const list=make('div',undefined,'passport-prog-list');
+    for(const {step,challenge} of items){
+     const item=make('div',undefined,'passport-prog-item');
+     item.append(buildFlowNode(step,false));
+     if(challenge){
+      const reason=make('div',undefined,'passport-prog-reason');
+      reason.append(make('span','↳','passport-arrow-glyph'),make('span',undefined,'passport-arrow-label'));
+      reason.lastChild.append(formatPassportText(challenge));
+      item.append(reason);
+     }
+     list.append(item);
     }
-    const isCurrent=step.actionId&&String(step.actionId)===String(entry.actionId);
-    const jump=!isCurrent?passportTargetButton(step.name,{actionId:step.actionId},entry):null;
-    const node=jump||make('div',undefined,'passport-flow-node');
-    node.className='passport-flow-node'+(jump?' is-link':'');
-    if(jump)node.replaceChildren();
-    if(isCurrent)node.classList.add('is-current');
-    node.append(make('strong',step.name),make('span',step.level,'passport-flow-level'));
-    flow.append(node);
+    grp.append(list);
+    return grp;
+   };
+   const makeConnector=label=>{
+    const conn=make('div',undefined,'passport-prog-connector');
+    conn.append(make('span','↓','passport-arrow-glyph'),make('span',label,'passport-prog-connector-text'));
+    return conn;
+   };
+   if(downRoutes.length){
+    hub.append(renderGroup(`降阶准备（先练这些 · ${downRoutes.length} 项）`,downRoutes.map(r=>({step:r[0],challenge:r[1].challenge})),'down'));
+    hub.append(makeConnector('衔接至当前动作'));
+   }
+   const curStep=downRoutes[0]?.[1]||upRoutes[0]?.[0]||{actionId:curId,name:passport.english||entry.name,level:passport.difficulty||''};
+   const curWrap=make('div',undefined,'passport-prog-current');
+   curWrap.append(make('div','当前动作','passport-prog-heading'),buildFlowNode(curStep,true));
+   hub.append(curWrap);
+   if(upRoutes.length){
+    hub.append(makeConnector('从当前动作进阶'));
+    hub.append(renderGroup(`直接升阶（下一步练这些 · ${upRoutes.length} 项）`,upRoutes.map(r=>({step:r[1],challenge:r[1].challenge})),'up'));
+   }
+   s5.append(hub);
+  }
+  if(chainRoutes.length){
+   const chainsWrap=make('div',undefined,'passport-prog-chains');
+   chainRoutes.forEach((route,rIdx)=>{
+    const cardWrap=make('div',undefined,'passport-flow-card');
+    const titleText=chainRoutes.length>1?`完整递进路线 ${rIdx+1}`:'完整递进路线';
+    cardWrap.append(make('div',titleText,'passport-prog-heading'));
+    const flow=make('div',undefined,'passport-flow');
+    route.forEach((step,idx)=>{
+     if(idx>0){
+      const arrow=make('div',undefined,'passport-flow-arrow');
+      arrow.append(make('span','↓','passport-arrow-glyph'),make('span',undefined,'passport-arrow-label'));
+      arrow.lastChild.append(formatPassportText(step.challenge||'进阶挑战'));
+      flow.append(arrow);
+     }
+     const isCurrent=step.actionId&&String(step.actionId)===curId;
+     flow.append(buildFlowNode(step,isCurrent));
+    });
+    cardWrap.append(flow);
+    chainsWrap.append(cardWrap);
    });
-   s5.append(flow);
+   s5.append(chainsWrap);
   }
   if(passport.progressionNote){
    const p=make('p',undefined,'passport-note');
