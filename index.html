@@ -907,7 +907,7 @@ body[data-active-tab="notesStudy"] .nav,body.assessment-detail-open .nav{display
  #matrixTable .matrix-entry{grid-template-columns:minmax(0,1fr) 40px;align-items:center}
  #matrixTable .matrix-tool.matrix-speak{min-height:40px!important;width:40px;border-radius:10px;margin:0}
 }
-</style><style>.category-suggestion{margin-top:12px;padding:10px 12px;background:#fff9e9;border-radius:8px;font-size:13px;line-height:1.65}.category-suggestion summary{cursor:pointer}.category-suggestion p{white-space:pre-wrap;color:#777;font-size:12px;margin:10px 0 0}</style><meta name="theme-color" content="#f6f5f0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-180.png"><meta name="polestar-build" content="a2f5a5f1063e"></head><body class="web-guest"><div class="wrap">
+</style><style>.category-suggestion{margin-top:12px;padding:10px 12px;background:#fff9e9;border-radius:8px;font-size:13px;line-height:1.65}.category-suggestion summary{cursor:pointer}.category-suggestion p{white-space:pre-wrap;color:#777;font-size:12px;margin:10px 0 0}</style><meta name="theme-color" content="#f6f5f0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-180.png"><meta name="polestar-build" content="9c35cb9ebef0"></head><body class="web-guest"><div class="wrap">
 <header><div class="brand">普拉提动作库 <small>POLESTAR PILATES</small></div><div class="tools"><button type="button" id="variantToggle" class="variant-toggle" aria-pressed="true">显示变式</button><button id="soundToggle" class="sound-toggle" aria-label="静音" title="静音"></button><button id="saveGame" class="primary">存档</button><button id="loadGame">读档</button><button id="toolsToggle" aria-label="更多功能" aria-expanded="false">⋯</button><button id="portable" class="mobile-secondary">保存随身 HTML</button><button id="checkUpdate" class="mobile-secondary" hidden>检查更新</button><button id="helpOpen" class="mobile-secondary" aria-label="使用说明">?</button></div></header><div id="updateStatus" hidden role="status" aria-live="polite"><div class="inline"><strong id="updateMessage"></strong><span id="updateDetail"></span></div><progress id="updateProgress" max="100" aria-label="更新下载进度"></progress></div><p id="exportDestination" class="muted" style="font-size:11px;text-align:right;margin-top:6px" hidden></p>
 <div class="intro"><div><h1>动作练习</h1></div></div>
 <div id="folderBar" class="folder-bar" hidden><span id="folderHint">首次选择桌面的“普拉提动作库备份”文件夹，即可直接读写进度。</span><button id="chooseFolder">连接存档文件夹</button></div><div id="storageWarning" class="notice" hidden></div>
@@ -9487,7 +9487,7 @@ window.addEventListener('pagehide',()=>{if(!window.polestarCloud?.active&&diskEn
   },
   "heatmap": {
     "version": 1,
-    "policy": "严格依据课堂老师结论建立关联：不补充未提及评估、不收录否定关联、不设待确认状态、不划分主次。",
+    "policy": "严格依据课堂老师结论建立关联：仅收录老师明确作为主要关联的评估，不收录轻度/次要/较弱关联，不补充未提及评估，不收录否定关联，不设待确认状态。",
     "assessments": [
       "Half Squat",
       "Full Squat",
@@ -9507,9 +9507,43 @@ window.addEventListener('pagehide',()=>{if(!window.polestarCloud?.active&&diskEn
     ],
     "rows": [
       {
+        "actionId": 42,
+        "exercise": "Footwork",
+        "courseDate": "2026-11-11",
+        "cells": {
+          "Half Squat": {
+            "type": "improve",
+            "reason": "建立下肢排列与髋分离控制",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：Reformer Footwork 可帮助提升 Half Squat、Full Squat、Heel Raise，无前置分数门槛。",
+            "courseDate": "2026-11-11"
+          },
+          "Full Squat": {
+            "type": "improve",
+            "reason": "建立髋、膝、踝力线与下肢推蹬力量",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：Reformer Footwork 可帮助提升 Half Squat、Full Squat、Heel Raise，无前置分数门槛。",
+            "courseDate": "2026-11-11"
+          },
+          "Heel Raise": {
+            "type": "improve",
+            "reason": "训练前脚掌承重与足踝排列控制",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：Reformer Footwork 可帮助提升 Half Squat、Full Squat、Heel Raise，无前置分数门槛。",
+            "courseDate": "2026-11-11"
+          }
+        }
+      },
+      {
         "actionId": 43,
         "exercise": "Seated Footwork",
-        "courseDate": "历史课堂整理（Foundation P50）",
+        "courseDate": "2026-11-10",
         "cells": {
           "Half Squat": {
             "type": "improve",
@@ -9518,7 +9552,7 @@ window.addEventListener('pagehide',()=>{if(!window.polestarCloud?.active&&diskEn
             "variant": "",
             "modification": "",
             "quote": "课堂整理记录：可帮助提升 Half Squat、Full Squat 和 Heel Raise，无特定评估分数门槛。",
-            "courseDate": "Foundation P50（时间戳未核对）"
+            "courseDate": "2026-11-10（Foundation P50）"
           },
           "Full Squat": {
             "type": "improve",
@@ -9527,7 +9561,7 @@ window.addEventListener('pagehide',()=>{if(!window.polestarCloud?.active&&diskEn
             "variant": "",
             "modification": "",
             "quote": "课堂整理记录：可帮助提升 Half Squat、Full Squat 和 Heel Raise。",
-            "courseDate": "Foundation P50（时间戳未核对）"
+            "courseDate": "2026-11-10（Foundation P50）"
           },
           "Heel Raise": {
             "type": "improve",
@@ -9536,7 +9570,7 @@ window.addEventListener('pagehide',()=>{if(!window.polestarCloud?.active&&diskEn
             "variant": "仅前脚掌持续贴面版本（仅放脚跟版本无法提升）",
             "modification": "",
             "quote": "课堂整理记录：Heel Raise 的关联以前脚掌持续贴面为条件，仅放脚跟的版本无法提升这一项。",
-            "courseDate": "Foundation P50（时间戳未核对）"
+            "courseDate": "2026-11-10（Foundation P50）"
           }
         }
       },
@@ -9662,7 +9696,7 @@ window.addEventListener('pagehide',()=>{if(!window.polestarCloud?.active&&diskEn
       },
       {
         "actionId": 48,
-        "exercise": "Hundred / Coordination",
+        "exercise": "Supine Abdominal Series: Hundred, Coordination",
         "courseDate": "2026-11-18",
         "cells": {
           "Hundred": {
@@ -9678,7 +9712,7 @@ window.addEventListener('pagehide',()=>{if(!window.polestarCloud?.active&&diskEn
       },
       {
         "actionId": 49,
-        "exercise": "Eve's Lunge",
+        "exercise": "Standing Hip Stretch",
         "courseDate": "2026-11-17",
         "cells": {
           "Long Sit": {
@@ -9716,6 +9750,178 @@ window.addEventListener('pagehide',()=>{if(!window.polestarCloud?.active&&diskEn
             "modification": "",
             "quote": "课堂整理记录：改善 Prone Knee Bend 的髋屈肌柔韧性。",
             "courseDate": "2026-11-17（时间戳未核对）"
+          }
+        }
+      },
+      {
+        "actionId": 50,
+        "exercise": "Short Spine Massage",
+        "courseDate": "2026-12-10",
+        "cells": {
+          "Hundred": {
+            "type": "both",
+            "reason": "反映核心控制与上卷稳定能力，低分卷起费劲且练习可提分",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：Hundred 与 Roll Up 为要求且可提升的核心评估。",
+            "courseDate": "2026-12-10"
+          },
+          "Roll Up": {
+            "type": "both",
+            "reason": "反映脊柱屈曲分节能力，低分卷起困难且练习可提分",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：Hundred 与 Roll Up 为要求且可提升的核心评估。",
+            "courseDate": "2026-12-10"
+          }
+        }
+      },
+      {
+        "actionId": 52,
+        "exercise": "Mermaid (Reformer)",
+        "courseDate": "2026-12-04",
+        "cells": {
+          "Z-Sitting": {
+            "type": "require",
+            "reason": "坐姿腿型与髋内外旋直接影响能否稳定抵住肩靠",
+            "minScore": "1 分需垫高臀部或调整腿型",
+            "variant": "",
+            "modification": "优先垫高臀部或调整腿型",
+            "quote": "课堂整理记录：Z-Sitting 1 分时需要垫高臀部或调整腿型，优先垫高臀部以保留双腿抵住肩靠的稳定性。",
+            "courseDate": "2026-12-04"
+          },
+          "Goal Post": {
+            "type": "require",
+            "reason": "影响头颈肩排列及手臂打开姿势",
+            "minScore": "",
+            "variant": "",
+            "modification": "手臂无法抬高时上方手环抱对侧肩膀",
+            "quote": "课堂整理记录：Goal Post 影响头颈肩排列及手臂打开姿势，手臂无法抬高时采用上方手环抱对侧肩膀修正。",
+            "courseDate": "2026-12-04"
+          },
+          "Prone Shoulder Flexion": {
+            "type": "require",
+            "reason": "影响开链侧手臂向头顶抬高的能力",
+            "minScore": "",
+            "variant": "",
+            "modification": "肩屈不足时上方手环抱肩膀",
+            "quote": "课堂整理记录：Prone Shoulder Flexion 不足时采用环抱肩膀修正，不必举过头顶。",
+            "courseDate": "2026-12-04"
+          },
+          "Side Lift": {
+            "type": "improve",
+            "reason": "改善冠状面肩带稳定性（不要求 Side Lift 达到某分数）",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：Side Lift 属于可帮助提升；本动作不需要很大支撑力，不要求先达到某分数。",
+            "courseDate": "2026-12-04"
+          },
+          "Roll Up": {
+            "type": "improve",
+            "reason": "改善脊柱活动度与后侧链延展",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：Roll Up 属于可帮助提升，低分不应成为不安排本动作的理由。",
+            "courseDate": "2026-12-04"
+          }
+        }
+      },
+      {
+        "actionId": 53,
+        "exercise": "Long Box Series: Pulling Straps",
+        "courseDate": "2026-11-27",
+        "cells": {
+          "Prone Press Up": {
+            "type": "both",
+            "reason": "直接对应胸椎伸展活动度与分节控制，练习亦可提升",
+            "minScore": "完整版建议至少 2 分",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：完整版建议 Prone Press Up 至少 2 分，练习可帮助提升。",
+            "courseDate": "2026-11-27"
+          },
+          "Superman": {
+            "type": "both",
+            "reason": "直接对应俯卧整体后侧链伸展力量与耐力，练习亦可提升",
+            "minScore": "完整版建议至少 2 分",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：完整版建议 Superman 至少 2 分，练习可帮助提升。",
+            "courseDate": "2026-11-27"
+          },
+          "Push Up": {
+            "type": "improve",
+            "reason": "拉绳强化肱三头肌与上肢后伸肌力",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：可帮助提升 Push Up（强化肱三头肌及相关上肢肌力）。",
+            "courseDate": "2026-11-27"
+          },
+          "Prone Knee Bend": {
+            "type": "require",
+            "reason": "髂腰肌偏短会影响俯卧贴箱并引起腰部代偿",
+            "minScore": "1 分需垫毛巾修正",
+            "variant": "",
+            "modification": "髂前上棘下垫毛巾修正",
+            "quote": "课堂整理记录：Prone Knee Bend 1 分时在髂前上棘下垫毛巾修正（提升仅属次要关联，不列 improve）。",
+            "courseDate": "2026-11-27"
+          }
+        }
+      },
+      {
+        "actionId": 54,
+        "exercise": "Long Box Series: Prone Shoulder Press & Extension",
+        "courseDate": "2026-11-27",
+        "cells": {
+          "Goal Post": {
+            "type": "both",
+            "reason": "宽手位肩外展外旋与肩胸整合直接对应本项，练习可直接提升",
+            "minScore": "",
+            "variant": "",
+            "modification": "肩活动度不足时降低 Footbar 修正",
+            "quote": "课堂整理记录：Goal Post 肩活动度不足时降 Footbar 修正，练习可直接提升。",
+            "courseDate": "2026-11-27"
+          },
+          "Prone Press Up": {
+            "type": "both",
+            "reason": "直接训练胸椎伸展分节活动度，低分可通过器械设置修正",
+            "minScore": "",
+            "variant": "",
+            "modification": "低分可通过器械设置修正",
+            "quote": "课堂整理记录：Prone Press Up 低分可通过器械设置修正（无绝对最低分），练习可直接提升。",
+            "courseDate": "2026-11-27"
+          },
+          "Superman": {
+            "type": "improve",
+            "reason": "俯卧延展与胸椎伸展助力整体后侧链控制",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：可帮助提升 Goal Post、Prone Press Up、Superman。",
+            "courseDate": "2026-11-27"
+          },
+          "Prone Shoulder Flexion": {
+            "type": "improve",
+            "reason": "改为平行手位、肘向下走矢状面时直接训练肩屈控制",
+            "minScore": "",
+            "variant": "平行手位、肘向下走矢状面版本",
+            "modification": "",
+            "quote": "课堂整理记录：改为平行手位、肘向下走矢状面时对 Prone Shoulder Flexion 的关联更直接。",
+            "courseDate": "2026-11-27"
+          },
+          "Prone Knee Bend": {
+            "type": "require",
+            "reason": "髂腰肌长度不足时俯卧长箱易出现腰部代偿",
+            "minScore": "",
+            "variant": "",
+            "modification": "髂前上棘下横向垫毛巾修正",
+            "quote": "课堂整理记录：Prone Knee Bend 长度不足时在髂前上棘下横向垫毛巾修正。",
+            "courseDate": "2026-11-27"
           }
         }
       },
@@ -9759,6 +9965,176 @@ window.addEventListener('pagehide',()=>{if(!window.polestarCloud?.active&&diskEn
             "modification": "",
             "quote": "课堂整理记录：改善 Prone Knee Bend 对应的髋屈肌柔韧性（交互抑制）。",
             "courseDate": "2026-11-17（时间戳未核对）"
+          }
+        }
+      },
+      {
+        "actionId": 56,
+        "exercise": "Quadruped Series (Reformer)",
+        "courseDate": "2026-12-07",
+        "cells": {
+          "Push Up": {
+            "type": "improve",
+            "reason": "最直接相关评估，提升肩带稳定性及上肢承重能力",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：无前置分数要求；Push Up 与 Half Squat 为老师明确列出的提升评估（其余项关联较弱已排除）。",
+            "courseDate": "2026-12-07"
+          },
+          "Half Squat": {
+            "type": "improve",
+            "reason": "在脊柱中立位下练习髋分离，与半蹲的髋分离及中立位控制相关",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：无前置分数要求；Half Squat 为明确提升评估。",
+            "courseDate": "2026-12-07"
+          }
+        }
+      },
+      {
+        "actionId": 58,
+        "exercise": "Cleopatra",
+        "courseDate": "2026-12-04",
+        "cells": {
+          "Goal Post": {
+            "type": "both",
+            "reason": "主要关注姿态与头颈肩排列，姿态改善也有助于提升该项",
+            "minScore": "建议至少 2 分",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：Goal Post 建议至少 2 分，主要关注姿态与头颈肩排列，动作做好后有助于提升该项分数。",
+            "courseDate": "2026-12-04"
+          },
+          "Side Lift": {
+            "type": "both",
+            "reason": "相比 Mermaid 肩带稳定及上肢支撑要求明显增加，同时可提升侧链能力",
+            "minScore": "建议至少 2 分",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：Side Lift 建议至少 2 分，同时可提升 Side Lift 相关能力。",
+            "courseDate": "2026-12-04"
+          }
+        }
+      },
+      {
+        "actionId": 59,
+        "exercise": "Reverse Abdominals",
+        "courseDate": "2026-12-07",
+        "cells": {
+          "Push Up": {
+            "type": "both",
+            "reason": "最主要的要求及提升评估，反映肩带稳定性与上肢承重力量",
+            "minScore": "1 分较吃力（未定硬性最低分）",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：Push Up 仅 1 分完成会较吃力（未定硬性最低分），练习可提升 Push Up。",
+            "courseDate": "2026-12-07"
+          },
+          "Hundred": {
+            "type": "both",
+            "reason": "反映腹部肌力与核心控制，可选列入要求并可帮助提升",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：Hundred 可选列入要求评估且可帮助提升（Half Squat 为次要评估已排除）。",
+            "courseDate": "2026-12-07"
+          },
+          "Superman": {
+            "type": "improve",
+            "reason": "主要通过 Single Leg 变体训练髋伸肌群力量，不作为要求评估",
+            "minScore": "",
+            "variant": "Single Leg 变体",
+            "modification": "",
+            "quote": "课堂整理记录：Superman 仅提升、不作为要求评估，单腿抬高要求不高，低分仍可练。",
+            "courseDate": "2026-12-07"
+          }
+        }
+      },
+      {
+        "actionId": 65,
+        "exercise": "Kneeling Arm Series - Facing Front",
+        "courseDate": "2026-12-09",
+        "cells": {
+          "Prone Knee Bend": {
+            "type": "require",
+            "reason": "直接相关，反映髋屈肌长度与跪姿底盘对齐能力",
+            "minScore": "建议 2 分及以上",
+            "variant": "",
+            "modification": "1 分改坐长箱或垫高膝盖",
+            "quote": "课堂整理记录：2 分可做；1 分不建议直接跪姿，需坐长箱或垫高膝盖修正（一般不单独选本动作来提分）。",
+            "courseDate": "2026-12-09"
+          },
+          "Hundred": {
+            "type": "require",
+            "reason": "间接相关，需前侧核心拉住弹簧、维持骨盆与肋骨前侧对准",
+            "minScore": "建议至少 2 分",
+            "variant": "",
+            "modification": "低于 2 分需降阶或修正",
+            "quote": "课堂整理记录：Hundred 建议至少 2 分，低于 2 分需降阶或修正。",
+            "courseDate": "2026-12-09"
+          },
+          "Side Lift": {
+            "type": "require",
+            "reason": "直接相关，反映肩带稳定性",
+            "minScore": "建议 2 分及以上（1 分初级不建议）",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：Side Lift 建议 2 分及以上；仅 1 分时初级阶段（即使坐箱子）也不建议安排。",
+            "courseDate": "2026-12-09"
+          },
+          "Push Up": {
+            "type": "require",
+            "reason": "直接相关，反映肩带稳定性",
+            "minScore": "建议 2 分及以上（1 分初级不建议）",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：Push Up 建议 2 分及以上；仅 1 分时初级阶段（即使坐箱子）也不建议安排。",
+            "courseDate": "2026-12-09"
+          }
+        }
+      },
+      {
+        "actionId": 66,
+        "exercise": "Kneeling Arm Series - Facing Back",
+        "courseDate": "2026-12-09",
+        "cells": {
+          "Prone Knee Bend": {
+            "type": "require",
+            "reason": "直接相关，反映髋屈肌长度与跪姿底盘稳定",
+            "minScore": "建议 2 分及以上",
+            "variant": "",
+            "modification": "1 分改坐长箱或垫高膝盖",
+            "quote": "课堂整理记录：2 分可做；1 分不建议直接跪姿，需坐长箱或垫高膝盖修正。",
+            "courseDate": "2026-12-09"
+          },
+          "Side Lift": {
+            "type": "require",
+            "reason": "直接相关，反映肩带稳定性",
+            "minScore": "建议 2 分及以上（低于 2 分初级不建议）",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：Side Lift 建议 2 分及以上；低于 2 分时初级（坐箱子或跪坐）均不建议安排。",
+            "courseDate": "2026-12-09"
+          },
+          "Push Up": {
+            "type": "require",
+            "reason": "直接相关，反映肩带稳定性",
+            "minScore": "建议 2 分及以上（低于 2 分初级不建议）",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：Push Up 建议 2 分及以上；低于 2 分时初级（坐箱子或跪坐）均不建议安排。",
+            "courseDate": "2026-12-09"
+          },
+          "Superman": {
+            "type": "improve",
+            "reason": "可辅助改善背部力量（不作为低分限制项）",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：Superman 为关联可改善评估，不是低分影响执行的评估。",
+            "courseDate": "2026-12-09"
           }
         }
       },
@@ -9833,6 +10209,214 @@ window.addEventListener('pagehide',()=>{if(!window.polestarCloud?.active&&diskEn
         }
       },
       {
+        "actionId": 79,
+        "exercise": "Russian Split & Front Split",
+        "courseDate": "2026-12-11",
+        "cells": {
+          "Half Squat": {
+            "type": "both",
+            "reason": "起始位头背骨盆对齐与下肢移动髋分离必备能力，练习可进一步提升",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：Half Squat、Heel Raise、Long Sit、Superman 为要求且可提升的核心评估。",
+            "courseDate": "2026-12-11"
+          },
+          "Heel Raise": {
+            "type": "both",
+            "reason": "极小踩点站立劈叉高度依赖足踝稳定性与平衡能力，练习可提升",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：Heel Raise 为要求且可提升的核心评估。",
+            "courseDate": "2026-12-11"
+          },
+          "Long Sit": {
+            "type": "both",
+            "reason": "图 4 劈叉需要下肢后侧链柔韧性，低分易紧绷晃动，练习可提升",
+            "minScore": "",
+            "variant": "图 4 劈叉",
+            "modification": "",
+            "quote": "课堂整理记录：Long Sit 对应图 4 劈叉后侧链柔韧性，要求且可提升。",
+            "courseDate": "2026-12-11"
+          },
+          "Superman": {
+            "type": "both",
+            "reason": "后侧腿全程维持伸髋伸膝，需要髋伸肌群与大腿后侧力量且可提升",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：Superman 为要求且可提升的核心评估，不可忽略后腿发力能力。",
+            "courseDate": "2026-12-11"
+          },
+          "Prone Knee Bend": {
+            "type": "improve",
+            "reason": "图 5 Lunge 变体维持髋伸并屈膝，可动态拉伸髋屈肌并提升控制",
+            "minScore": "",
+            "variant": "图 5 Lunge 变体",
+            "modification": "",
+            "quote": "课堂整理记录：Prone Knee Bend 对应图 5 Lunge 变体，为可提升评估，不作高分硬门槛。",
+            "courseDate": "2026-12-11"
+          }
+        }
+      },
+      {
+        "actionId": 80,
+        "exercise": "Long Stretch Series（中级：Elephant / Inverted V / Long Stretch / Jackrabbit）",
+        "courseDate": "2026-12-08",
+        "cells": {
+          "Push Up": {
+            "type": "require",
+            "reason": "涵盖全部四个变体的上肢承重与肩带稳定能力",
+            "minScore": "2 分即可完成",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：Push Up 涵盖所有变体，因无需屈肘推起，老师明确 2 分即可完成，不必达到 3 分。",
+            "courseDate": "2026-12-08"
+          },
+          "Long Sit": {
+            "type": "require",
+            "reason": "主要对应 Inverted V（图 4、图 6）的腘绳肌长度与屈髋形态",
+            "minScore": "Inverted V 约需 2～3 分（可修正）",
+            "variant": "Inverted V（图 4、图 6）",
+            "modification": "缩小屈髋角度、扩大躯干与腿夹角修正",
+            "quote": "课堂整理记录：Inverted V 按教材外形约需 Long Sit 2～3 分，不足可缩小屈髋角度修正，不作全系列绝对门槛。",
+            "courseDate": "2026-12-08"
+          },
+          "Prone Shoulder Flexion": {
+            "type": "require",
+            "reason": "对应 Elephant 与 Inverted V 较大的肩屈活动度需求",
+            "minScore": "",
+            "variant": "Elephant / Inverted V",
+            "modification": "",
+            "quote": "课堂整理记录：Elephant 及 Inverted V 肩屈能力相关，课堂未给最低分数。",
+            "courseDate": "2026-12-08"
+          },
+          "Hundred": {
+            "type": "require",
+            "reason": "对应 Elephant 维持脊柱屈曲的核心控制能力",
+            "minScore": "",
+            "variant": "Elephant",
+            "modification": "",
+            "quote": "课堂整理记录：Elephant 维持脊柱屈曲的能力相关，课堂未给最低分数。",
+            "courseDate": "2026-12-08"
+          },
+          "Roll Up": {
+            "type": "require",
+            "reason": "对应 Elephant 的下腰背屈曲活动度",
+            "minScore": "",
+            "variant": "Elephant",
+            "modification": "",
+            "quote": "课堂整理记录：Elephant 下腰背活动度相关，课堂未给最低分数。",
+            "courseDate": "2026-12-08"
+          },
+          "Full Squat": {
+            "type": "improve",
+            "reason": "对应 Jackrabbit 的髋、膝、踝同步屈曲协调",
+            "minScore": "",
+            "variant": "Jackrabbit",
+            "modification": "",
+            "quote": "课堂整理记录：Full Squat 与 Half Squat 更对应 Jackrabbit 的髋膝踝屈曲协调。",
+            "courseDate": "2026-12-08"
+          },
+          "Half Squat": {
+            "type": "improve",
+            "reason": "对应 Jackrabbit 的髋、膝、踝同步屈曲协调（不重点对应 Elephant）",
+            "minScore": "",
+            "variant": "Jackrabbit",
+            "modification": "",
+            "quote": "课堂整理记录：更对应 Jackrabbit 髋膝踝屈曲协调；老师未认可仅凭髋分离就把 Half Squat 重点对应 Elephant。",
+            "courseDate": "2026-12-08"
+          }
+        }
+      },
+      {
+        "actionId": 81,
+        "exercise": "Standing Series / Side Splits",
+        "courseDate": "2026-12-11",
+        "cells": {
+          "Half Squat": {
+            "type": "both",
+            "reason": "图 3 屈膝推出直接需要下肢排列、肌力与脊柱中立位髋分离能力，练习可提升",
+            "minScore": "",
+            "variant": "图 3 屈膝推出",
+            "modification": "",
+            "quote": "课堂整理记录：Half Squat 与 Side Lift 为要求且可提升的核心评估（明确排除 Full Squat）。",
+            "courseDate": "2026-12-11"
+          },
+          "Side Lift": {
+            "type": "both",
+            "reason": "低分提示髋外展肌力不足会直接影响执行，练习可显著提升",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：Side Lift 低分直接影响本动作执行，练习可显著提升。",
+            "courseDate": "2026-12-11"
+          },
+          "Seated Hip Abduction": {
+            "type": "improve",
+            "reason": "侧分腿打开幅度练习可改善内收肌柔韧性与开髋表现",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：Seated Hip Abduction 为可提升评估。",
+            "courseDate": "2026-12-11"
+          },
+          "Z-Sitting": {
+            "type": "improve",
+            "reason": "站姿屈髋幅度不大，作提升评估以改善髋内外旋活动度",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：Z-Sitting 作提升评估而非硬性执行门槛。",
+            "courseDate": "2026-12-11"
+          }
+        }
+      },
+      {
+        "actionId": 82,
+        "exercise": "Footwork with Tower Bar",
+        "courseDate": "2026-11-11",
+        "cells": {
+          "Half Squat": {
+            "type": "improve",
+            "reason": "建立下肢排列与髋分离控制",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：TT Footwork 可帮助提升 Half Squat、Full Squat、Heel Raise 与 Long Sit，无前置门槛。",
+            "courseDate": "2026-11-11"
+          },
+          "Full Squat": {
+            "type": "improve",
+            "reason": "建立下肢力线与推蹬肌力",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：TT Footwork 可帮助提升 Half Squat、Full Squat、Heel Raise 与 Long Sit。",
+            "courseDate": "2026-11-11"
+          },
+          "Heel Raise": {
+            "type": "improve",
+            "reason": "建立足踝排列与稳定控制，可配眼神提示",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：TT Footwork 可帮助提升 Half Squat、Full Squat、Heel Raise 与 Long Sit。",
+            "courseDate": "2026-11-11"
+          },
+          "Long Sit": {
+            "type": "improve",
+            "reason": "仰卧腿上举位温和改善后侧链长度与髋屈控制",
+            "minScore": "",
+            "variant": "",
+            "modification": "1 分可通过躺远减小髋屈角完成",
+            "quote": "课堂整理记录：TT 版本额外提及可帮助提升 Long Sit，1 分也可通过躺远减小髋屈角完成。",
+            "courseDate": "2026-11-11"
+          }
+        }
+      },
+      {
         "actionId": 83,
         "exercise": "Leg Spring Series Supine",
         "courseDate": "历史课堂整理（P110）",
@@ -9885,6 +10469,314 @@ window.addEventListener('pagehide',()=>{if(!window.polestarCloud?.active&&diskEn
         }
       },
       {
+        "actionId": 84,
+        "exercise": "Seated Push Through Front",
+        "courseDate": "2026-12-03",
+        "cells": {
+          "Long Sit": {
+            "type": "both",
+            "reason": "坐姿直腿体位直接受后侧链长度与骨盆立直影响，练习亦可提升",
+            "minScore": "2 分较容易完成（1 分可微屈膝修正）",
+            "variant": "",
+            "modification": "1 分时微屈膝修正",
+            "quote": "课堂整理记录：Long Sit 影响动作执行也能通过本动作提升；2 分较容易完成，1 分仍可练习但需微屈膝修正。",
+            "courseDate": "2026-12-03"
+          },
+          "Roll Up": {
+            "type": "both",
+            "reason": "胸椎屈曲与脊柱分节影响前屈与回卷质量，借弹簧辅助能帮助提分",
+            "minScore": "2 分可完成",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：Roll Up 2 分可完成，借弹簧与肩带稳定辅助脊柱屈曲能帮助提分。",
+            "courseDate": "2026-12-03"
+          },
+          "Push Up": {
+            "type": "improve",
+            "reason": "前半段直接训练肩伸与肩带稳定性",
+            "minScore": "",
+            "variant": "",
+            "modification": "肩带能力不足时选用较轻的短弹簧",
+            "quote": "课堂整理记录：可帮助提升 Push Up（肩带能力不足时选用较轻的短弹簧）。",
+            "courseDate": "2026-12-03"
+          }
+        }
+      },
+      {
+        "actionId": 85,
+        "exercise": "Teaser (Trapeze)",
+        "courseDate": "2026-11-30",
+        "cells": {
+          "Hundred": {
+            "type": "require",
+            "reason": "完整版需要扎实腹部控制能力",
+            "minScore": "",
+            "variant": "Full Teaser 完整版",
+            "modification": "腹部明显鼓起时不宜直接做 Full Teaser",
+            "quote": "课堂整理记录：完整版需要腹部控制，腹部明显鼓起时不适合直接上 Full Teaser（未设具体最低分）。",
+            "courseDate": "2026-11-30"
+          },
+          "Goal Post": {
+            "type": "require",
+            "reason": "影响肩屈与肩胸协同表现",
+            "minScore": "",
+            "variant": "Full Teaser 完整版",
+            "modification": "",
+            "quote": "课堂整理记录：老师认可 Goal Post 为 Full Teaser 需关注的评估（未设具体最低分）。",
+            "courseDate": "2026-11-30"
+          },
+          "Roll Up": {
+            "type": "improve",
+            "reason": "借上方弹簧与半闭链辅助脊柱屈曲分节，助 2 分向 3 分提升",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：借弹簧和半闭链辅助脊柱屈曲分节，可帮助 Roll Up 从 2 分向 3 分提升。",
+            "courseDate": "2026-11-30"
+          },
+          "Long Sit": {
+            "type": "require",
+            "reason": "影响 V 字形开合大小，无硬门槛可扩大 V 字修正",
+            "minScore": "",
+            "variant": "",
+            "modification": "不足 2 分扩大 V 字形修正",
+            "quote": "课堂整理记录：Long Sit 影响 V 字大小，不足 2 分扩大 V 字形即可。",
+            "courseDate": "2026-11-30"
+          },
+          "Prone Shoulder Flexion": {
+            "type": "require",
+            "reason": "影响手臂向头顶延伸空间，无硬门槛可调躺位修正",
+            "minScore": "",
+            "variant": "",
+            "modification": "肩屈不足时身体向头端移动修正",
+            "quote": "课堂整理记录：肩屈受限时调整躺位向头端移动即可。",
+            "courseDate": "2026-11-30"
+          }
+        }
+      },
+      {
+        "actionId": 88,
+        "exercise": "Supine Scapular Series",
+        "courseDate": "2026-11-30",
+        "cells": {
+          "Prone Shoulder Flexion": {
+            "type": "improve",
+            "reason": "先抬高塔杆建立肩肱协调再渐降，主助从低于 1 分提到 1 分",
+            "minScore": "",
+            "variant": "",
+            "modification": "先抬高塔杆建立协调再逐步降低",
+            "quote": "课堂整理记录：初级基础动作无前置门槛；针对肩屈严重受限人群，主助 Prone Shoulder Flexion 从低于 1 分提到 1 分。",
+            "courseDate": "2026-11-30"
+          },
+          "Goal Post": {
+            "type": "improve",
+            "reason": "针对头前引、肩带排列不良失分，在良好排列下练肩肱节律",
+            "minScore": "",
+            "variant": "",
+            "modification": "抬高塔杆并垫高头部",
+            "quote": "课堂整理记录：借抬高塔杆和垫头在良好排列下练肩肱节律，帮助改善 Goal Post 相关体态失分。",
+            "courseDate": "2026-11-30"
+          }
+        }
+      },
+      {
+        "actionId": 90,
+        "exercise": "Seated Pull Down",
+        "courseDate": "2026-12-01",
+        "cells": {
+          "Goal Post": {
+            "type": "improve",
+            "reason": "对应肩外展外旋版本，借弹簧辅助建立肩胛上回旋与头颈肩排列",
+            "minScore": "",
+            "variant": "肩外展外旋版本",
+            "modification": "",
+            "quote": "课堂整理记录：未设最低分数门槛；肩外展外旋版本可帮助提升 Goal Post。",
+            "courseDate": "2026-12-01"
+          },
+          "Prone Shoulder Flexion": {
+            "type": "improve",
+            "reason": "对应图 3 肩屈版本，教育手臂过头时肩胛上回旋与前引",
+            "minScore": "",
+            "variant": "图 3 肩屈版本",
+            "modification": "",
+            "quote": "课堂整理记录：未设最低分数门槛；图 3 肩屈版本可帮助提升 Prone Shoulder Flexion。",
+            "courseDate": "2026-12-01"
+          }
+        }
+      },
+      {
+        "actionId": 91,
+        "exercise": "Breathing (Trapeze)",
+        "courseDate": "2026-12-03",
+        "cells": {
+          "Roll Up": {
+            "type": "both",
+            "reason": "低分影响动作质量，高位悬脚可辅助从骨盆端启动脊柱逐节分节提升",
+            "minScore": "",
+            "variant": "",
+            "modification": "放慢节奏并辅以基础准备",
+            "quote": "课堂整理记录：未设硬性最低分；Roll Up 分数偏低会影响质量，但作为初级动作可放慢节奏辅以基础准备来帮助提升。",
+            "courseDate": "2026-12-03"
+          },
+          "Prone Knee Bend": {
+            "type": "both",
+            "reason": "低分影响质量，主动髋伸有助于改善大腿与髋前侧长度",
+            "minScore": "",
+            "variant": "",
+            "modification": "分数偏低时适当微屈膝修正",
+            "quote": "课堂整理记录：Prone Knee Bend 分数偏低时适当微屈膝修正，不强求直腿，练习可帮助提升。",
+            "courseDate": "2026-12-03"
+          },
+          "Hundred": {
+            "type": "both",
+            "reason": "低分影响质量，训练仰卧核心控制与脊柱屈曲协同",
+            "minScore": "",
+            "variant": "",
+            "modification": "先安排基础仰卧动作预备",
+            "quote": "课堂整理记录：Hundred 偏弱时先安排初级仰卧上下肢与中段动作预备，练习可帮助提升。",
+            "courseDate": "2026-12-03"
+          }
+        }
+      },
+      {
+        "actionId": 95,
+        "exercise": "Kneeling Cat (Trapeze)",
+        "courseDate": "2026-12-14",
+        "cells": {
+          "Roll Up": {
+            "type": "both",
+            "reason": "图 1→2 脊柱逐节卷动直接对应脊柱屈曲分节活动度",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：Roll Up、Hundred、Prone Shoulder Flexion、Prone Press Up、Superman、Push Up 均要求且提升。",
+            "courseDate": "2026-12-14"
+          },
+          "Hundred": {
+            "type": "both",
+            "reason": "图 2 保持时腹部持续发力控制核心",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：图 2 保持时腹部持续发力，要求且提升 Hundred。",
+            "courseDate": "2026-12-14"
+          },
+          "Prone Shoulder Flexion": {
+            "type": "both",
+            "reason": "图 3 手举至耳边对高角度肩屈活动度与排列要求高",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：图 3 手举至耳边对应 Prone Shoulder Flexion，要求且提升。",
+            "courseDate": "2026-12-14"
+          },
+          "Prone Press Up": {
+            "type": "both",
+            "reason": "对应图 4 胸椎伸展分节活动度",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：对应图 4 胸椎伸展，要求且提升 Prone Press Up。",
+            "courseDate": "2026-12-14"
+          },
+          "Superman": {
+            "type": "both",
+            "reason": "对应图 4 抗重力胸伸与脊柱伸展肌力",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：对应图 4 抗重力脊柱伸展肌力，要求且提升 Superman。",
+            "courseDate": "2026-12-14"
+          },
+          "Push Up": {
+            "type": "both",
+            "reason": "对应四足感上肢承重与肩带稳定能力",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：后半段答疑明确补全 Push Up，要求且提升。",
+            "courseDate": "2026-12-14"
+          }
+        }
+      },
+      {
+        "actionId": 96,
+        "exercise": "Thigh Stretch",
+        "courseDate": "2026-12-14",
+        "cells": {
+          "Prone Knee Bend": {
+            "type": "both",
+            "reason": "图 3 为大角度髋伸加膝屈，直接考验并针对性改善髋屈肌长度",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：最主要看 Prone Knee Bend 与 Superman，再加 Prone Press Up（均要求且提升；Push Up 仅轻度关联已排除）。",
+            "courseDate": "2026-12-14"
+          },
+          "Superman": {
+            "type": "both",
+            "reason": "空中独立抗重力维持脊柱伸展、髋伸与胸伸肌力",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：Superman 为最主要关键点之一，要求且提升。",
+            "courseDate": "2026-12-14"
+          },
+          "Prone Press Up": {
+            "type": "both",
+            "reason": "图 3 直接涉及胸椎伸展分节活动度",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：Prone Press Up 要求且提升。",
+            "courseDate": "2026-12-14"
+          }
+        }
+      },
+      {
+        "actionId": 107,
+        "exercise": "Short Spine (Trapeze)",
+        "courseDate": "2026-12-10",
+        "cells": {
+          "Hundred": {
+            "type": "both",
+            "reason": "反映核心控制与卷起稳定能力，练习可帮助提升",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：Hundred 分数低卷起费劲，练习本动作可提升 Hundred 分数。",
+            "courseDate": "2026-12-10"
+          },
+          "Roll Up": {
+            "type": "both",
+            "reason": "反映脊柱屈曲分节能力，练习可帮助提升",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：Roll Up 分数低卷起困难，练习本动作可提升 Roll Up 分数。",
+            "courseDate": "2026-12-10"
+          },
+          "Prone Knee Bend": {
+            "type": "both",
+            "reason": "图 5→6 空中需接近 180° 髋伸，要求髋前侧长度与髋伸控制且可提升",
+            "minScore": "",
+            "variant": "图 5→6 空中 180° 髋伸",
+            "modification": "",
+            "quote": "课堂整理记录：图 5→6 空中接近 180° 髋伸必备能力，练习亦可提升相关表现。",
+            "courseDate": "2026-12-10"
+          },
+          "Push Up": {
+            "type": "both",
+            "reason": "双手推稳塔杆以保持头颈肩空间与肋骨下沉（基础稳定要求）",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：列入要求且提升，需双手推稳塔杆（基础推撑稳定，无需大肩屈幅度）。",
+            "courseDate": "2026-12-10"
+          }
+        }
+      },
+      {
         "actionId": 112,
         "exercise": "Double Leg Pump",
         "courseDate": "历史课堂整理（P58）",
@@ -9926,9 +10818,9 @@ window.addEventListener('pagehide',()=>{if(!window.polestarCloud?.active&&diskEn
           "Goal Post": {
             "type": "both",
             "reason": "3分有利于肩与胸廓整合；可改善肩部在冠状面的活动度",
-            "minScore": "",
+            "minScore": "建议 3 分",
             "variant": "",
-            "modification": "不足3分时，上方手抱头或搭对侧肩",
+            "modification": "不足 3 分时，上方手抱头或搭对侧肩",
             "quote": "Goal Post：3分有利于肩与胸廓整合；不足3分时，上方手抱头或搭对侧肩。 Goal Post：老师明确提到可以改善肩部在冠状面的活动度。",
             "courseDate": "2026-11-26 · 官方重点版"
           },
@@ -9958,6 +10850,31 @@ window.addEventListener('pagehide',()=>{if(!window.polestarCloud?.active&&diskEn
             "modification": "",
             "quote": "Prone Knee Bend：Kneeling变体建议至少2分，1分不建议做该变体。",
             "courseDate": "2026-11-26 · 官方重点版"
+          }
+        }
+      },
+      {
+        "actionId": 114,
+        "exercise": "Swan (Chair)",
+        "courseDate": "2026-12-02",
+        "cells": {
+          "Superman": {
+            "type": "improve",
+            "reason": "能力偏弱时借弹簧辅助训练整体后伸肌群与伸展控制",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录（12.02 现稿）：Superman 与 Prone Press Up 能力偏弱时可借弹簧辅助提升；未设最低分（Prone Knee Bend 关联较弱已排除）。",
+            "courseDate": "2026-12-02"
+          },
+          "Prone Press Up": {
+            "type": "improve",
+            "reason": "借弹簧辅助展开胸椎伸展分节活动度",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录（12.02 现稿）：Superman 与 Prone Press Up 能力偏弱时可借弹簧辅助提升；未设最低分。",
+            "courseDate": "2026-12-02"
           }
         }
       },
@@ -10003,6 +10920,49 @@ window.addEventListener('pagehide',()=>{if(!window.polestarCloud?.active&&diskEn
         }
       },
       {
+        "actionId": 117,
+        "exercise": "Prone Scapular Series (Chair)",
+        "courseDate": "2026-12-01",
+        "cells": {
+          "Push Up": {
+            "type": "improve",
+            "reason": "最直接对应：强化肩带稳定、上肢推撑力量与屈伸肘控制",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：Push Up 为最直接对应提升评估。",
+            "courseDate": "2026-12-01"
+          },
+          "Superman": {
+            "type": "improve",
+            "reason": "整体后伸肌群持续维持身体悬空（延长板辅助仍有参与）",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：可帮助提升 Superman 整体后伸肌群力量。",
+            "courseDate": "2026-12-01"
+          },
+          "Prone Press Up": {
+            "type": "improve",
+            "reason": "图 4 胸椎伸展变体训练胸椎伸展活动度",
+            "minScore": "",
+            "variant": "图 4 胸椎伸展变体",
+            "modification": "",
+            "quote": "课堂整理记录：Prone Press Up 在图 4 胸椎伸展变体中有提升作用。",
+            "courseDate": "2026-12-01"
+          },
+          "Prone Knee Bend": {
+            "type": "require",
+            "reason": "大腿前侧过紧会影响髋伸并诱发腰部代偿酸痛",
+            "minScore": "",
+            "variant": "",
+            "modification": "分数低且腰酸时使用图 8 延长板修正",
+            "quote": "课堂整理记录：无最低分要求，大腿前侧过紧且腰酸时直接用图 8 延长板修正。",
+            "courseDate": "2026-12-01"
+          }
+        }
+      },
+      {
         "actionId": 118,
         "exercise": "Achilles Stretch",
         "courseDate": "2026-11-16",
@@ -10024,6 +10984,110 @@ window.addEventListener('pagehide',()=>{if(!window.polestarCloud?.active&&diskEn
             "modification": "",
             "quote": "课堂整理记录：Heel Raise 针对足踝排列造成的失分，未设分数门槛。",
             "courseDate": "2026-11-16（时间戳未核对）"
+          }
+        }
+      },
+      {
+        "actionId": 121,
+        "exercise": "Hamstring I",
+        "courseDate": "2026-12-15",
+        "cells": {
+          "Long Sit": {
+            "type": "improve",
+            "reason": "通过下压离心拉长、还原向心缩短改善腘绳肌功能性柔韧性",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：提升 Long Sit、Hundred（Hundred Position）与 Roll Up（1→2 分）。",
+            "courseDate": "2026-12-15"
+          },
+          "Hundred": {
+            "type": "improve",
+            "reason": "借弹簧辅助与半闭链触发沉肋、收腹与辅助脊柱屈曲",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：提升 Hundred Position（沉肋收腹与核心屈曲）。",
+            "courseDate": "2026-12-15"
+          },
+          "Roll Up": {
+            "type": "improve",
+            "reason": "主助脊柱屈曲分节（尤以腰椎段）从 1 分向 2 分提升",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：Roll Up 主助 1 分向 2 分提升，因重力辅助屈曲较难提至 3 分。",
+            "courseDate": "2026-12-15"
+          },
+          "Prone Knee Bend": {
+            "type": "require",
+            "reason": "反映髋前侧打开与跪姿适应能力",
+            "minScore": "跪姿建议至少 2 分",
+            "variant": "跪姿变体",
+            "modification": "不足 2 分垫高膝盖修正",
+            "quote": "课堂整理记录：跪姿建议 Prone Knee Bend 至少 2 分，不足需垫高膝盖修正。",
+            "courseDate": "2026-12-15"
+          },
+          "Push Up": {
+            "type": "require",
+            "reason": "反映肩带稳定与上肢承重组织",
+            "minScore": "肩带部分建议至少 2 分（1 分不建议放初级）",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：Push Up 肩带部分建议至少 2 分，仅 1 分不建议放初级方案。",
+            "courseDate": "2026-12-15"
+          }
+        }
+      },
+      {
+        "actionId": 122,
+        "exercise": "Hamstring II & Kneeling Cat",
+        "courseDate": "2026-12-15",
+        "cells": {
+          "Long Sit": {
+            "type": "improve",
+            "reason": "帮助改善腘绳肌柔韧性与后侧链控制",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：提升分数包括 Long Sit。",
+            "courseDate": "2026-12-15"
+          },
+          "Hundred": {
+            "type": "both",
+            "reason": "中级阶段要求腹部肌力与屈曲控制达标，练习助向 3 分提升",
+            "minScore": "至少 2 分",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：要求 Hundred（Hundred Position）至少 2 分，练习有助于向 3 分提升。",
+            "courseDate": "2026-12-15"
+          },
+          "Roll Up": {
+            "type": "require",
+            "reason": "要求脊柱屈曲分节控制能力达标",
+            "minScore": "至少 2 分",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：要求 Roll Up 至少 2 分。",
+            "courseDate": "2026-12-15"
+          },
+          "Push Up": {
+            "type": "require",
+            "reason": "要求肩带贴合与上肢支撑力量同步达标，保障 Kneeling Cat 支撑安全感",
+            "minScore": "至少 2 分",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录：要求 Push Up（肩带与上肢力量）至少 2 分。",
+            "courseDate": "2026-12-15"
+          },
+          "Prone Knee Bend": {
+            "type": "require",
+            "reason": "反映髋前侧延展与跪姿适应能力（非最核心门槛，但最好达 2 分）",
+            "minScore": "最好 2 分（非最核心门槛）",
+            "variant": "Kneeling Cat 跪姿",
+            "modification": "",
+            "quote": "课堂整理记录：Prone Knee Bend 最好 2 分（非最核心门槛，不足严格上也可做）。",
+            "courseDate": "2026-12-15"
           }
         }
       },
@@ -10236,6 +11300,49 @@ window.addEventListener('pagehide',()=>{if(!window.polestarCloud?.active&&diskEn
         }
       },
       {
+        "actionId": 138,
+        "exercise": "Swan (LB)",
+        "courseDate": "2026-12-02",
+        "cells": {
+          "Superman": {
+            "type": "improve",
+            "reason": "直接训练整体背伸与髋伸后侧链力量",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录（12.02 现稿）：课堂列为相关/可提升 Superman、Prone Press Up、Prone Knee Bend、Prone Shoulder Flexion；未设明确最低分。",
+            "courseDate": "2026-12-02"
+          },
+          "Prone Press Up": {
+            "type": "improve",
+            "reason": "训练脊柱伸展分节活动度与控制",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录（12.02 现稿）：相关并可帮助提升 Prone Press Up，无明确最低分。",
+            "courseDate": "2026-12-02"
+          },
+          "Prone Knee Bend": {
+            "type": "improve",
+            "reason": "相比 Chair Swan 增加伸髋合并屈膝，延展屈髋肌",
+            "minScore": "",
+            "variant": "",
+            "modification": "",
+            "quote": "课堂整理记录（12.02 现稿）：较 Chair Swan 多了伸髋屈膝，相关并可帮助提升 Prone Knee Bend。",
+            "courseDate": "2026-12-02"
+          },
+          "Prone Shoulder Flexion": {
+            "type": "improve",
+            "reason": "与长杠杆手臂伸展动作相关",
+            "minScore": "",
+            "variant": "长杠杆手臂伸展变化",
+            "modification": "",
+            "quote": "课堂整理记录（12.02 现稿）：与手臂动作相关，无明确最低分。",
+            "courseDate": "2026-12-02"
+          }
+        }
+      },
+      {
         "actionId": 142,
         "exercise": "Short Box Series (LB)",
         "courseDate": "2026-11-25",
@@ -10405,15 +11512,6 @@ window.addEventListener('pagehide',()=>{if(!window.polestarCloud?.active&&diskEn
             "variant": "",
             "modification": "",
             "quote": "课堂整理记录：Prone Shoulder Flexion 可获辅助。",
-            "courseDate": "2026-11-19（时间戳未核对）"
-          },
-          "Prone Knee Bend": {
-            "type": "improve",
-            "reason": "髋伸可对髋屈肌柔韧性提供辅助",
-            "minScore": "",
-            "variant": "",
-            "modification": "",
-            "quote": "课堂整理记录：Prone Knee Bend 对应的髋屈肌柔韧性可获辅助。",
             "courseDate": "2026-11-19（时间戳未核对）"
           }
         }
