@@ -709,8 +709,18 @@ html,body{overscroll-behavior-y:none}
 .passport-prog-connector{display:flex;align-items:center;justify-content:center;gap:6px;padding:2px 0;font-size:12px;color:var(--muted)}
 .passport-prog-chains{display:grid;gap:10px;margin-bottom:10px}
 .passport-flow-card .passport-flow{margin-bottom:0}
-.passport-quote{margin:0 0 8px;padding:10px 12px;border-left:3px solid var(--sun);background:var(--surface-soft);border-radius:0 10px 10px 0}
-.passport-quote footer{margin-top:4px;font-size:12px;color:var(--muted)}
+.passport-quote-list,.passport-quote-extra{display:grid;gap:8px}
+.passport-quote-extra{margin-top:8px}
+.passport-quote-extra[hidden]{display:none!important}
+.passport-quote{margin:0;padding:10px 12px;border-left:3px solid var(--sun);background:var(--surface-soft);border-radius:0 10px 10px 0;min-width:0}
+.passport-quote-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:5px}
+.passport-quote-title{font-size:13px;font-weight:700;line-height:1.45;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.passport-quote-badge{display:inline-flex;align-items:center;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:600;line-height:1.4;background:#fff3d6;color:#8a5200;white-space:nowrap}
+.passport-quote-text{margin:0 0 4px!important;font-size:13.8px!important;line-height:1.7!important;color:var(--ink);overflow-wrap:anywhere}
+.passport-quote-text:last-of-type{margin-bottom:0!important}
+.passport-quote footer{margin-top:5px;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.passport-quote-toggle{margin-top:10px;width:100%;min-height:38px;padding:7px 12px;border-radius:11px;border:1px solid var(--line-strong);background:var(--surface-soft);color:var(--ink);font-size:13px;font-weight:600;cursor:pointer;touch-action:manipulation}
+.passport-quote-toggle:hover{border-color:var(--sun);background:#fffaf0}
 .passport-quote-status,.passport-note{font-size:13px!important;color:var(--muted)!important}
 @media(max-width:640px){
  .passport-card{padding:14px}
@@ -907,7 +917,7 @@ body[data-active-tab="notesStudy"] .nav,body.assessment-detail-open .nav{display
  #matrixTable .matrix-entry{grid-template-columns:minmax(0,1fr) 40px;align-items:center}
  #matrixTable .matrix-tool.matrix-speak{min-height:40px!important;width:40px;border-radius:10px;margin:0}
 }
-</style><style>.category-suggestion{margin-top:12px;padding:10px 12px;background:#fff9e9;border-radius:8px;font-size:13px;line-height:1.65}.category-suggestion summary{cursor:pointer}.category-suggestion p{white-space:pre-wrap;color:#777;font-size:12px;margin:10px 0 0}</style><meta name="theme-color" content="#f6f5f0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-180.png"><meta name="polestar-build" content="36ba81506997"></head><body class="web-guest"><div class="wrap">
+</style><style>.category-suggestion{margin-top:12px;padding:10px 12px;background:#fff9e9;border-radius:8px;font-size:13px;line-height:1.65}.category-suggestion summary{cursor:pointer}.category-suggestion p{white-space:pre-wrap;color:#777;font-size:12px;margin:10px 0 0}</style><meta name="theme-color" content="#f6f5f0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-180.png"><meta name="polestar-build" content="a707c975190c"></head><body class="web-guest"><div class="wrap">
 <header><div class="brand">普拉提动作库 <small>POLESTAR PILATES</small></div><div class="tools"><button type="button" id="variantToggle" class="variant-toggle" aria-pressed="true">显示变式</button><button id="soundToggle" class="sound-toggle" aria-label="静音" title="静音"></button><button id="saveGame" class="primary">存档</button><button id="loadGame">读档</button><button id="toolsToggle" aria-label="更多功能" aria-expanded="false">⋯</button><button id="portable" class="mobile-secondary">保存随身 HTML</button><button id="checkUpdate" class="mobile-secondary" hidden>检查更新</button><button id="helpOpen" class="mobile-secondary" aria-label="使用说明">?</button></div></header><div id="updateStatus" hidden role="status" aria-live="polite"><div class="inline"><strong id="updateMessage"></strong><span id="updateDetail"></span></div><progress id="updateProgress" max="100" aria-label="更新下载进度"></progress></div><p id="exportDestination" class="muted" style="font-size:11px;text-align:right;margin-top:6px" hidden></p>
 <div class="intro"><div><h1>动作练习</h1></div></div>
 <div id="folderBar" class="folder-bar" hidden><span id="folderHint">首次选择桌面的“普拉提动作库备份”文件夹，即可直接读写进度。</span><button id="chooseFolder">连接存档文件夹</button></div><div id="storageWarning" class="notice" hidden></div>
@@ -13039,7 +13049,7 @@ window.polestarAssessments={
  .textbook-gallery-nav{padding:5px 10px!important;font-size:12.5px!important}
  .notes-personal-actions{width:100%;justify-content:flex-start}
 }
-</style><script data-notes-build id="notesDataset" type="application/json">{"url": "./assets/16f406868d6562d5b7c15fb7.json"}</script><script data-notes-build>(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.PolestarNotesCore=factory();})(typeof globalThis!=='undefined'?globalThis:this,function(){
+</style><script data-notes-build id="notesDataset" type="application/json">{"url": "./assets/f58d3023828ce3a3a0881a1a.json"}</script><script data-notes-build>(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.PolestarNotesCore=factory();})(typeof globalThis!=='undefined'?globalThis:this,function(){
 'use strict';
 const normalize=value=>String(value??'').normalize('NFKC').toLowerCase().replace(/[–—]/g,'-').replace(/⁄/g,'/').replace(/(\d)\.(?=\d)/g,'$1\u0001').replace(/-(?=\d)/g,'\u0002').replace(/[\s，,。.!！?？:：;；、()（）\-]/g,'').replace(/\u0001/g,'.').replace(/\u0002/g,'-');
 function hasAnswer(question,value){return question.type==='fill'?!!String(value??'').trim():Array.isArray(value)&&value.length>0;}
@@ -13737,15 +13747,33 @@ function renderPassportCard(entry,container){
   s7.append(ul);
  }
 
- // 08｜老师原话
- const s8=addSection('08','老师原话');
+ // 08｜课程摘要
+ const s8=addSection('08','课程摘要');
  if(passport.quotes?.length){
-  for(const q of passport.quotes){
+  const buildQuote=q=>{
    const bq=make('blockquote',undefined,'passport-quote');
-   bq.append(make('p',q.text||''));
-   const cite=[q.timestamp,q.sourceRef].filter(Boolean).join(' · ');
+   if(q.timestamp||q.topic||q.scope==='qa'){
+    const qh=make('div',undefined,'passport-quote-head');
+    const lbl=[q.timestamp,q.topic].filter(Boolean).join('｜');
+    if(lbl)qh.append(make('strong',lbl,'passport-quote-title'));
+    if(q.scope==='qa')qh.append(make('span','通用答疑','passport-quote-badge'));
+    bq.append(qh);
+   }
+   for(const seg of String(q.text||'').split(/\n+/).filter(Boolean))bq.append(make('p',seg,'passport-quote-text'));
+   const cite=q.topic?(q.sourceRef||''):[q.timestamp,q.sourceRef].filter(Boolean).join(' · ');
    if(cite)bq.append(make('footer',cite));
-   s8.append(bq);
+   return bq;
+  };
+  const limit=3,list=make('div',undefined,'passport-quote-list');
+  passport.quotes.slice(0,limit).forEach(q=>list.append(buildQuote(q)));
+  s8.append(list);
+  if(passport.quotes.length>limit){
+   const extra=make('div',undefined,'passport-quote-extra');extra.hidden=true;
+   passport.quotes.slice(limit).forEach(q=>extra.append(buildQuote(q)));
+   const total=passport.quotes.length,btn=make('button',`展开全部 ${total} 条`,'passport-quote-toggle');
+   btn.type='button';btn.setAttribute('aria-expanded','false');
+   btn.onclick=()=>{const open=extra.hidden;extra.hidden=!open;btn.setAttribute('aria-expanded',String(open));btn.textContent=open?'收起（仅看前 3 条）':`展开全部 ${total} 条`;};
+   s8.append(extra,btn);
   }
  }else if(passport.quoteStatus){
   const p=make('p',undefined,'passport-quote-status');
@@ -14036,7 +14064,7 @@ function render(){cleanupDetailObservers();stopVariationAudio();stopSpeaking();l
   const passEl=article.querySelector('#actionPassportCard');
   if(passEl){
    anchors.push({el:passEl,label:'动作身份证'});
-   for(const [num,shortLabel] of [['03','核心原则'],['04','关联评估'],['05','升降阶'],['07','纠错'],['08','老师原话']]){
+   for(const [num,shortLabel] of [['03','核心原则'],['04','关联评估'],['05','升降阶'],['07','纠错'],['08','课程摘要']]){
     const sec=passEl.querySelector('#passportSec'+num);
     if(sec)anchors.push({el:sec,label:shortLabel});
    }
