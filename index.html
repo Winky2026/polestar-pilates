@@ -917,7 +917,7 @@ body[data-active-tab="notesStudy"] .nav,body.assessment-detail-open .nav{display
  #matrixTable .matrix-entry{grid-template-columns:minmax(0,1fr) 40px;align-items:center}
  #matrixTable .matrix-tool.matrix-speak{min-height:40px!important;width:40px;border-radius:4px;margin:0}
 }
-</style><style>.category-suggestion{margin-top:12px;padding:10px 12px;background:#fff9e9;border-radius:3px;font-size:13px;line-height:1.65}.category-suggestion summary{cursor:pointer}.category-suggestion p{white-space:pre-wrap;color:#777;font-size:12px;margin:10px 0 0}</style><meta name="coach-api" content="https://193.112.17.30"><meta name="coach-key" content="MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAk7XBWxKavY6hN55FuX8tBwxTVZcJo093ViIgXBLy20Mhrq3/Lj9TdfIf/attkxqSPUFPl3oqnVoYPtG9fJasCdi9TeZxzFzF5DpAwpkDRZpUdLqgExrK/Kq/iKIUNrHVg6humYiCHHJSYIz3CCWH6jxpQNOGKSshbqfUUWeE74ZXEf1EwYOhjHWIsfwIeQGOtkVQI4bB0E8yEL3mglZJHtW9vLKdWBjWgVbfnO9H0ik61F7vAPqwm53P9YCaYhcrvpwL9mej8D2XmTvdr+NqIfSyVG+aBqUWKRL4FhavXrFXnI7tb3ZCgSU9L0mj+jEqdouFOOYw4kpCxiABeIDDLQ91uQvB9qf/dDRX750e14z7Lei8P4a8ZCC6ti5b+RfjDFZf8TfmAbqkP+s3D+cJ0s8Gs6jQkzc7nryGhpUaMM2Wd7S1P2HMQA3zIHXaXNRepY9JKI/NZ+VZuuQRiIvVH5e3UXlNmjeutuRIgX+x+ZCwxkAM47kTehwqH/IbfFIDAgMBAAE="><meta name="theme-color" content="#f6f5f0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-180.png"><meta name="polestar-build" content="f19b1be7418c"></head><body class="web-guest"><div class="wrap">
+</style><style>.category-suggestion{margin-top:12px;padding:10px 12px;background:#fff9e9;border-radius:3px;font-size:13px;line-height:1.65}.category-suggestion summary{cursor:pointer}.category-suggestion p{white-space:pre-wrap;color:#777;font-size:12px;margin:10px 0 0}</style><meta name="coach-api" content="https://193.112.17.30"><meta name="coach-key" content="MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAk7XBWxKavY6hN55FuX8tBwxTVZcJo093ViIgXBLy20Mhrq3/Lj9TdfIf/attkxqSPUFPl3oqnVoYPtG9fJasCdi9TeZxzFzF5DpAwpkDRZpUdLqgExrK/Kq/iKIUNrHVg6humYiCHHJSYIz3CCWH6jxpQNOGKSshbqfUUWeE74ZXEf1EwYOhjHWIsfwIeQGOtkVQI4bB0E8yEL3mglZJHtW9vLKdWBjWgVbfnO9H0ik61F7vAPqwm53P9YCaYhcrvpwL9mej8D2XmTvdr+NqIfSyVG+aBqUWKRL4FhavXrFXnI7tb3ZCgSU9L0mj+jEqdouFOOYw4kpCxiABeIDDLQ91uQvB9qf/dDRX750e14z7Lei8P4a8ZCC6ti5b+RfjDFZf8TfmAbqkP+s3D+cJ0s8Gs6jQkzc7nryGhpUaMM2Wd7S1P2HMQA3zIHXaXNRepY9JKI/NZ+VZuuQRiIvVH5e3UXlNmjeutuRIgX+x+ZCwxkAM47kTehwqH/IbfFIDAgMBAAE="><meta name="theme-color" content="#f6f5f0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-180.png"><meta name="polestar-build" content="4cd4e5d2c46e"></head><body class="web-guest"><div class="wrap">
 <header><div class="brand"><svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true">
         <circle cx="14" cy="14" r="12.5" fill="none" stroke="#171614" stroke-width="1.1"/>
         <path d="M14 3.5v21M3.5 14h21M7.8 7.8l12.4 12.4M20.2 7.8L7.8 20.2" stroke="#171614" stroke-width=".9"/>
@@ -3019,11 +3019,17 @@ const excelBank=[
   "ids": [
    12
   ],
-  "answer": [],
+  "answer": [
+   "FBI1",
+   "SLEI1"
+  ],
   "ref": [
    "B7"
   ],
-  "why": "直腿可作 FBI，未明确单独等级"
+  "hint": "直腿变式可作全身整合。",
+  "note": [
+   "Side to Side（直腿可作FBI）"
+  ]
  },
  {
   "id": 13,
@@ -3256,6 +3262,9 @@ const excelBank=[
   ],
   "ref": [
    "B49"
+  ],
+  "aliasSource": [
+   "Rolling & Seal"
   ]
  },
  {
@@ -3537,6 +3546,9 @@ const excelBank=[
   ],
   "ref": [
    "C22"
+  ],
+  "aliasSource": [
+   "Long Box Series：Pulling Straps"
   ]
  },
  {
@@ -3625,6 +3637,9 @@ const excelBank=[
   ],
   "ref": [
    "C7"
+  ],
+  "note": [
+   "Jumping（开链需要热身）"
   ]
  },
  {
@@ -3637,6 +3652,9 @@ const excelBank=[
   ],
   "ref": [
    "C17"
+  ],
+  "note": [
+   "Knee Stretchs：Flexion、Neutral、Extension"
   ]
  },
  {
@@ -3688,11 +3706,17 @@ const excelBank=[
   "ids": [
    67
   ],
-  "answer": [],
+  "answer": [
+   "SEATED2",
+   "SEATED3"
+  ],
   "ref": [
    "C40"
   ],
-  "why": "中级或高级，未指定唯一答案"
+  "anyOf": true,
+  "note": [
+   "Kneeling Arm Series Facing Side中级或者高级"
+  ]
  },
  {
   "id": 68,
@@ -3756,22 +3780,34 @@ const excelBank=[
   "ids": [
    72
   ],
-  "answer": [],
+  "answer": [
+   "SEATED2",
+   "SEATED3"
+  ],
   "ref": [
    "C36"
   ],
-  "why": "中级或高级，未指定唯一答案"
+  "anyOf": true,
+  "note": [
+   "Rowing Back I（Round Back）中级或高级"
+  ]
  },
  {
   "id": 73,
   "ids": [
    73
   ],
-  "answer": [],
+  "answer": [
+   "SEATED2",
+   "SEATED3"
+  ],
   "ref": [
    "C37"
   ],
-  "why": "中级或高级，未指定唯一答案"
+  "anyOf": true,
+  "note": [
+   "Rowing Back II（Flat Back）中级或高级"
+  ]
  },
  {
   "id": 74,
@@ -3783,6 +3819,9 @@ const excelBank=[
   ],
   "ref": [
    "C38"
+  ],
+  "note": [
+   "Rowing Front III（Sitting Tall）"
   ]
  },
  {
@@ -3795,6 +3834,9 @@ const excelBank=[
   ],
   "ref": [
    "C39"
+  ],
+  "note": [
+   "Rowing Front IV（Bending Down）"
   ]
  },
  {
@@ -3867,6 +3909,9 @@ const excelBank=[
   ],
   "ref": [
    "C16"
+  ],
+  "note": [
+   "Long Stretch：Elephant、Inverted V、Long Stretch、Jackrabbit"
   ]
  },
  {
@@ -4156,9 +4201,17 @@ const excelBank=[
   "ids": [
    104
   ],
-  "ref": [],
-  "answer": [],
-  "why": "D60、D61 重复写 Out II，未列 Out I"
+  "answer": [
+   "STANDING3"
+  ],
+  "ref": [
+   "D60",
+   "D61"
+  ],
+  "hint": "D60、D61 都写 Out II，Out I 与 II 同级同类。",
+  "note": [
+   "Standing Arm Series Facing Out II"
+  ]
  },
  {
   "id": 105,
@@ -4171,6 +4224,10 @@ const excelBank=[
   "ref": [
    "D60",
    "D61"
+  ],
+  "hint": "D60、D61 都写 Out II，Out I 与 II 同级同类。",
+  "note": [
+   "Standing Arm Series Facing Out II"
   ]
  },
  {
@@ -4314,11 +4371,17 @@ const excelBank=[
   "ids": [
    117
   ],
-  "answer": [],
+  "answer": [
+   "SE1",
+   "UEWB1"
+  ],
   "ref": [
    "E22"
   ],
-  "why": "WB 仅限特定评估条件"
+  "hint": "Push Up 评分为 1 分时可安排上肢承重。",
+  "note": [
+   "Prone Scapular Series（Push UP 1分可作WB）"
+  ]
  },
  {
   "id": 118,
@@ -4368,6 +4431,9 @@ const excelBank=[
   "answer": [],
   "ref": [
    "E59"
+  ],
+  "note": [
+   "Hamstring I（Kneeling变体为坐姿）"
   ],
   "why": "主题字色与图例不一致，跪姿等级待核"
  },
@@ -4488,11 +4554,17 @@ const excelBank=[
   "ids": [
    131
   ],
-  "answer": [],
+  "answer": [
+   "FBI3",
+   "UEWB3"
+  ],
   "ref": [
    "E18"
   ],
-  "why": "“单FBI”范围和等级待核"
+  "hint": "“单”指单腿变式。",
+  "note": [
+   "Side Pull Up(单FBI)"
+  ]
  },
  {
   "id": 132,
@@ -4552,6 +4624,9 @@ const excelBank=[
   ],
   "ref": [
    "F59"
+  ],
+  "note": [
+   "Leg Stretch Series(不作为方案设计)"
   ]
  },
  {
@@ -4712,21 +4787,31 @@ const excelBank=[
   ]
  }
 ];
-const excelById=new Map();
+const excelById=new Map(),excelSource=new Map();
 for(const q of excelBank){
  const pairs=q.answer.map(code=>({category:code.slice(0,-1),level:LEVELS[Number(code.at(-1))-1]}));
- for(const id of q.ids)excelById.set(String(id),pairs);
+ for(const id of q.ids){excelById.set(String(id),pairs);excelSource.set(String(id),q);}
 }
 function excelPairs(action){return excelById.get(String(action.id))||[];}
 function excelLabel(pair){
  return pair.category+' '+CATS.find(([code])=>code===pair.category)[1]+' · '+pair.level;
 }
+function excelNote(host,a){
+ const q=excelSource.get(String(a.id));
+ if(!q?.note)return;
+ const line=document.createElement('small');line.className='excel-original';
+ line.textContent='Excel 原文 · '+q.note.join(' ／ ');
+ if(q.hint)line.append(document.createElement('br'),q.hint);
+ host.append(line);
+}
 function excelTags(meta,a){
  const pairs=excelPairs(a);
- for(const label of pairs.length?pairs.map(excelLabel):['待核对']){
+ const optional=excelSource.get(String(a.id))?.anyOf;
+ for(const label of optional?['SEATED 坐姿整合 · 中级或高级']:pairs.length?pairs.map(excelLabel):['待核对']){
   const tag=document.createElement('span');
   tag.className='excel-tag';tag.textContent=label;meta.append(tag);
  }
+ excelNote(meta,a);
 }
 function filteredCards(categoryOverride=null){
  clearAutofilledSearch();
@@ -4777,7 +4862,7 @@ function renderMatrix(){
     csv.push([a.id,a.name,a.cn,app,cat+' '+cn,level]);
     const entry=document.createElement('div');entry.className='matrix-entry';
     const b=makeButton(title,()=>excelDetail(a),'matrix-apparatus-chip matrix-action');
-    b.dataset.apparatus=app;b.dataset.actionId=a.id;b.title=UNIFIED_APP_NAMES[app]+' · 查看笔记';
+    excelNote(b,a);b.dataset.apparatus=app;b.dataset.actionId=a.id;b.title=UNIFIED_APP_NAMES[app]+' · 查看笔记';
     b.setAttribute('aria-label',title+' · '+UNIFIED_APP_NAMES[app]);
     const speak=makeButton('',()=>speakActionTitle(a,actionVariantsFor(a),speak),'matrix-tool matrix-speak');
     speak.innerHTML=speakerIcon;speak.setAttribute('aria-label','播放 '+a.name);speak.setAttribute('aria-pressed','false');
@@ -21998,11 +22083,17 @@ dialog#cgZoom:is(#cgZoom):is(#cgZoom):is(#cgZoom)[open]{display:grid!important;p
  #library .library-row:first-child .library-row-meta{order:-1;padding:0;margin:0 0 8px;border:none}
  #library .library-row:first-child .library-row-body{padding-bottom:28px}
 }
+#library .excel-original,#matrixTable .excel-original,#classGame .excel-original{display:block;flex-basis:100%;min-width:0;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font:400 12px/1.55 system-ui;color:#645c50;text-align:left}
+#library .excel-original{order:2;margin-top:2px}
+#matrixTable .excel-original{color:inherit;font-size:12px;padding-top:3px;border-top:1px solid #2221}
+#classGame .cgRule{margin:8px 0;font-size:13px;color:#674916}
+#classGame .cgOptional{background:#ebe7df;color:#514d47}
+#library .library-row-body{min-width:0}
 </style><script>(()=>{
  const bank=excelBank;
  const diff=(a,b)=>a.filter(x=>!b.includes(x));
- function grade(a,b){
-  const missing=diff(b,a), extra=diff([...new Set(a)],b);
+ function grade(a,b,anyOf=false){
+  const missing=anyOf&&a.some(x=>b.includes(x))?[]:diff(b,a), extra=diff([...new Set(a)],b);
   return {missing,extra,ok:!missing.length&&!extra.length};
  }
  function draw(rows,p,rng=Math.random){
@@ -22039,7 +22130,7 @@ dialog#cgZoom:is(#cgZoom):is(#cgZoom):is(#cgZoom)[open]{display:grid!important;p
   const conflict=filled.some(x=>!grade(x,mine).ok);
   const why=q.why||(conflict?'别名记录不同，原分类暂不评分':partial?'原分类配对未填完整，暂不评分':'');
   return {...q,name:card.name.replace('中级：',''),cn:card.cn,app:apps[card.sourceApparatus],mine,why,values,
-   status:why?'skip':!mine.length?'blank':grade(mine,q.answer).ok?'right':'wrong'};
+   status:why?'skip':!mine.length?'blank':grade(mine,q.answer,q.anyOf).ok?'right':'wrong'};
  }
  function open(){
   if(!owner()||host.open)return;
@@ -22061,12 +22152,18 @@ dialog#cgZoom:is(#cgZoom):is(#cgZoom):is(#cgZoom)[open]{display:grid!important;p
  function compare(a,q,label){
   const chips=(arr,standard)=>arr.map(x=>{
    const hit=(standard?a:q.answer).includes(x);
+   if(standard&&q.anyOf&&!hit)return '<span class="cgChip cgOptional">可选 '+escape(format([x]))+'</span>';
    return '<span class="cgChip '+(hit?'cgHit':standard?'cgMiss':'cgExtra')+'">'+(hit?'✓ ':standard?'漏选 ':'错选 ')+escape(format([x]))+'</span>';
   }).join('');
   return '<div class="cgCompare"><div><span>'+label+'</span><div>'+chips(a,false)+'</div></div><div><span>Excel 标准</span><div>'+chips(q.answer,true)+'</div></div></div>';
  }
  function source(q){
-  return '<small>Sheet1 · '+(q.ref.join(' / ')||'无对应格')+(q.id===105?'　D60 / D61 均为 Out II，合并计一次':'')+(q.note?'　'+escape(bilingual(q.note.join(' / '))):'')+'</small>';
+  const originals=q.note||q.aliasSource||[];
+  const hint=q.anyOf?'中级或高级均可（看客户能力），也可同时选。':q.hint;
+  return (hint?'<div class="cgRule">'+escape(hint)+'</div>':'')+
+   '<small class="excel-original">'+(originals.length?'Excel 原文 · ':'')+(q.ref.join(' / ')||'无对应格')+
+   (originals.length?'　'+originals.map(escape).join('<br>'):'')+'</small>';
+
  }
  function overview(){
   const wrong=rows.filter(q=>q.status==='wrong');
@@ -22078,20 +22175,20 @@ dialog#cgZoom:is(#cgZoom):is(#cgZoom):is(#cgZoom)[open]{display:grid!important;p
    '<div class="cgLead"><div><h2>Classification</h2><div>已核对 '+checked+'　错题 '+wrong.length+'　多组错题 '+wrong.filter(q=>q.answer.length>1).length+'</div><small>本机已练 '+p.total+' 次</small></div><button class="cgSun" data-do="start">'+(round.length?'继续练习 '+round.length+' / 10':'开始随机练习')+'　→</button></div>'+
    '<div class="cgTabs">'+Object.entries(groups).map(([k,v])=>'<button data-mode="'+k+'" aria-pressed="'+(mode===k)+'">'+v+' '+rows.filter(q=>match(q,k)).length+'</button>').join('')+'</div>'+
    '<div class="cgFilters"><input id="cgFind" type="search" placeholder="搜索动作或编号" aria-label="搜索动作" value="'+escape(search)+'"><select id="cgApp" aria-label="器械"><option value="">全部器械</option>'+Object.values(apps).map(x=>'<option '+(x===app?'selected':'')+'>'+x+'</option>').join('')+'</select><select id="cgType" aria-label="题型"><option value="">全部题型</option><option value="multi">多配对</option><option value="missing">有漏选</option><option value="extra">有错选</option></select><span id="cgCount"></span></div>'+
-   '<details><summary>判分规则与来源</summary>原始错题取自你的「我的分类」，练习记录按账号保存在本浏览器，答对后从练习错题移除。标准来自《北极星动作分类》Sheet1，表内 WB（上肢承重）对应 UEWB 上肢承重，等级按字色及括注。系列合并各变式的全部配对，顺序不限。原记录冲突不计原分，有明确标准仍可练习。错题、多配对优先，答错后隔两题复习。</details>'+
+   '<details><summary>判分规则与来源</summary>原始错题取自你的「我的分类」，练习记录按账号保存在本浏览器，答对后从练习错题移除。标准来自《北极星动作分类》Sheet1，表内 WB（上肢承重）对应 UEWB 上肢承重，等级按字色及括注。任选题可选一组或多组。其余系列合并各变式的全部配对，顺序不限。原记录冲突不计原分，有明确标准仍可练习。错题、多配对优先，答错后隔两题复习。</details>'+
    '<div id="cgList"></div>';
   function list(){
    const byType=q=>{
     if(!filter)return true;
     if(filter==='multi')return q.answer.length>1;
     const a=mode==='review'?p.items[q.id]?.picked:q.mine;
-    return q.answer.length&&a?.length&&grade(a,q.answer)[filter].length;
+    return q.answer.length&&a?.length&&grade(a,q.answer,q.anyOf)[filter].length;
    };
    const found=rows.filter(q=>match(q,mode)&&byType(q)&&(!app||app===q.app)&&[q.name,q.cn,...q.ids.map(i=>'#'+i)].join(' ').toLowerCase().includes(search.trim().toLowerCase()));
    get('Count').textContent=found.length+' 项';
    get('List').innerHTML=found.map(q=>{
     const last=p.items[q.id];
-    return '<article><div>'+title(q)+(q.answer.length>1?'<span class="cgTag">多配对 · '+q.answer.length+' 组</span>':'')+'</div><div><b>'+groups[q.status]+(last?'　/　练习'+(last.ok?'正确':'待复习'):'')+'</b>'+
+    return '<article><div>'+title(q)+(q.anyOf?'<span class="cgTag">任选等级</span>':q.answer.length>1?'<span class="cgTag">多配对 · '+q.answer.length+' 组</span>':'')+'</div><div><b>'+groups[q.status]+(last?'　/　练习'+(last.ok?'正确':'待复习'):'')+'</b>'+
      (q.why?'<p>'+escape(bilingual(q.why))+'</p>'+q.values.map((a,i)=>a.length&&!a.some(x=>x.endsWith('0'))?'#'+q.ids[i]+' '+escape(format(a))+'<br>':'').join('')+(q.answer.length?'标准　'+format(q.answer)+'<br>':''):
       q.mine.length?compare(q.mine,q,'我的分类'):'<p>标准　'+format(q.answer)+'</p>')+
      (last&&!last.ok?compare(last.picked,q,'练习'):'')+source(q)+(q.answer.length?'<button class="cgOne" data-one="'+q.id+'">单题练习 ↗</button>':'')+'</div></article>';
@@ -22109,9 +22206,9 @@ dialog#cgZoom:is(#cgZoom):is(#cgZoom):is(#cgZoom)[open]{display:grid!important;p
  }
  function quiz(){
   const q=question;
-  host.innerHTML=header('back','← 返回总览')+'<div class="cgQuiz"><div class="cgBody"><div class="cgStep">本轮 '+(round.length+(result?0:1))+' / 10　'+(q.status==='wrong'||p.items[q.id]?.ok===false?'错题重练　':'')+(q.answer.length>1?'多配对':'单配对')+'</div><progress max="10" value="'+round.length+'"></progress>'+title(q)+
+  host.innerHTML=header('back','← 返回总览')+'<div class="cgQuiz"><div class="cgBody"><div class="cgStep">本轮 '+(round.length+(result?0:1))+' / 10　'+(q.status==='wrong'||p.items[q.id]?.ok===false?'错题重练　':'')+(q.anyOf?'任选题':q.answer.length>1?'多配对':'单配对')+'</div><progress max="10" value="'+round.length+'"></progress>'+title(q)+
    (result?'<div role="status"><h4>'+(result.ok?'完全正确':result.missing.length<q.answer.length?'部分正确':'答错了')+'</h4>'+compare(picked,q,'本次')+source(q)+'</div>':
-   '<p>点选全部配对，系列含各变式。</p>'+CATS.map(([c,cn])=>'<div class="cgRow"><span>'+c+'<small>'+cn+'</small></span>'+LEVELS.map((v,i)=>'<button aria-pressed="false" aria-label="'+categoryName(c)+' '+v+'" data-pair="'+c+(i+1)+'">'+v+'</button>').join('')+'</div>').join(''))+
+   (q.anyOf?'<p>符合条件的配对任选一组或多组。</p>':'<p>点选全部配对，系列含各变式。</p>')+CATS.map(([c,cn])=>'<div class="cgRow"><span>'+c+'<small>'+cn+'</small></span>'+LEVELS.map((v,i)=>'<button aria-pressed="false" aria-label="'+categoryName(c)+' '+v+'" data-pair="'+c+(i+1)+'">'+v+'</button>').join('')+'</div>').join(''))+
    '</div><div class="cgAction"><div id="cgPicked"></div>'+warning+'<button class="cgSun" id="cgSubmit" data-do="'+(result?(round.length===10?'summary':'start'):'submit')+'" '+(result?'':'disabled')+'>'+(result?(round.length===10?'本轮复盘　→':'下一题　→'):'提交答案')+'</button></div></div>';
   host.scrollTop=0;host.focus({preventScroll:true});
  }
@@ -22154,7 +22251,7 @@ dialog#cgZoom:is(#cgZoom):is(#cgZoom):is(#cgZoom)[open]{display:grid!important;p
    get('Picked').innerHTML=picked.map(x=>'<button data-undo="'+x+'">'+format([x])+' ×</button>').join('');get('Picked').scrollTop=get('Picked').scrollHeight;
   }
   if(act==='submit'&&!result&&picked.length){
-   result=grade(picked,question.answer);p.last=question.id;p.total++;round.push({id:p.last,ok:result.ok});p.round=round.length===10?[]:round;
+   result=grade(picked,question.answer,question.anyOf);p.last=question.id;p.total++;round.push({id:p.last,ok:result.ok});p.round=round.length===10?[]:round;
    p.items[p.last]={picked,ok:result.ok,due:result.ok?undefined:p.total+2};
    if(!warning)try{localStorage.setItem('polestar-class-v1:'+uid,JSON.stringify(p));}
    catch{warning='无法写入本机记录，关闭后本次进度会丢失。';}
