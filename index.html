@@ -917,7 +917,7 @@ body[data-active-tab="notesStudy"] .nav,body.assessment-detail-open .nav{display
  #matrixTable .matrix-entry{grid-template-columns:minmax(0,1fr) 40px;align-items:center}
  #matrixTable .matrix-tool.matrix-speak{min-height:40px!important;width:40px;border-radius:4px;margin:0}
 }
-</style><style>.category-suggestion{margin-top:12px;padding:10px 12px;background:#fff9e9;border-radius:3px;font-size:13px;line-height:1.65}.category-suggestion summary{cursor:pointer}.category-suggestion p{white-space:pre-wrap;color:#777;font-size:12px;margin:10px 0 0}</style><meta name="coach-api" content="https://193.112.17.30"><meta name="coach-key" content="MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAk7XBWxKavY6hN55FuX8tBwxTVZcJo093ViIgXBLy20Mhrq3/Lj9TdfIf/attkxqSPUFPl3oqnVoYPtG9fJasCdi9TeZxzFzF5DpAwpkDRZpUdLqgExrK/Kq/iKIUNrHVg6humYiCHHJSYIz3CCWH6jxpQNOGKSshbqfUUWeE74ZXEf1EwYOhjHWIsfwIeQGOtkVQI4bB0E8yEL3mglZJHtW9vLKdWBjWgVbfnO9H0ik61F7vAPqwm53P9YCaYhcrvpwL9mej8D2XmTvdr+NqIfSyVG+aBqUWKRL4FhavXrFXnI7tb3ZCgSU9L0mj+jEqdouFOOYw4kpCxiABeIDDLQ91uQvB9qf/dDRX750e14z7Lei8P4a8ZCC6ti5b+RfjDFZf8TfmAbqkP+s3D+cJ0s8Gs6jQkzc7nryGhpUaMM2Wd7S1P2HMQA3zIHXaXNRepY9JKI/NZ+VZuuQRiIvVH5e3UXlNmjeutuRIgX+x+ZCwxkAM47kTehwqH/IbfFIDAgMBAAE="><meta name="theme-color" content="#f6f5f0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-180.png"><meta name="polestar-build" content="cc1e6c532450"></head><body class="web-guest"><div class="wrap">
+</style><style>.category-suggestion{margin-top:12px;padding:10px 12px;background:#fff9e9;border-radius:3px;font-size:13px;line-height:1.65}.category-suggestion summary{cursor:pointer}.category-suggestion p{white-space:pre-wrap;color:#777;font-size:12px;margin:10px 0 0}</style><meta name="coach-api" content="https://193.112.17.30"><meta name="coach-key" content="MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAk7XBWxKavY6hN55FuX8tBwxTVZcJo093ViIgXBLy20Mhrq3/Lj9TdfIf/attkxqSPUFPl3oqnVoYPtG9fJasCdi9TeZxzFzF5DpAwpkDRZpUdLqgExrK/Kq/iKIUNrHVg6humYiCHHJSYIz3CCWH6jxpQNOGKSshbqfUUWeE74ZXEf1EwYOhjHWIsfwIeQGOtkVQI4bB0E8yEL3mglZJHtW9vLKdWBjWgVbfnO9H0ik61F7vAPqwm53P9YCaYhcrvpwL9mej8D2XmTvdr+NqIfSyVG+aBqUWKRL4FhavXrFXnI7tb3ZCgSU9L0mj+jEqdouFOOYw4kpCxiABeIDDLQ91uQvB9qf/dDRX750e14z7Lei8P4a8ZCC6ti5b+RfjDFZf8TfmAbqkP+s3D+cJ0s8Gs6jQkzc7nryGhpUaMM2Wd7S1P2HMQA3zIHXaXNRepY9JKI/NZ+VZuuQRiIvVH5e3UXlNmjeutuRIgX+x+ZCwxkAM47kTehwqH/IbfFIDAgMBAAE="><meta name="theme-color" content="#f6f5f0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-180.png"><meta name="polestar-build" content="edfa8ea3ced5"></head><body class="web-guest"><div class="wrap">
 <header><div class="brand"><svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true">
         <circle cx="14" cy="14" r="12.5" fill="none" stroke="#171614" stroke-width="1.1"/>
         <path d="M14 3.5v21M3.5 14h21M7.8 7.8l12.4 12.4M20.2 7.8L7.8 20.2" stroke="#171614" stroke-width=".9"/>
@@ -20177,6 +20177,41 @@ dialog#classGame:is(#classGame):is(#classGame):is(#classGame)[open]{max-height:1
 #classGame #cgPicked{display:flex;overflow:auto}
 #classGame #cgPicked button{flex:none}
 #classGame:not([open]){display:none!important}
+/* 保留练习图完整比例，列表与题面共用图文区。 */
+#classGame .cgTitle{display:grid;grid-template-columns:98px minmax(0,1fr);align-items:center;gap:14px}
+#classGame .cgPhoto{width:100%;height:98px;padding:4px;background:#fff!important;border:1px solid var(--line);cursor:zoom-in;overflow:hidden;color:var(--muted);font-size:12px}
+#classGame .cgPhoto img{display:block;width:100%;height:100%;object-fit:contain}
+#classGame .cgTitle h3{line-height:1.1;font-size:23px;margin:4px 0}
+#classGame .cgQuiz .cgTitle{grid-template-columns:130px minmax(0,1fr)}
+#classGame .cgQuiz .cgPhoto{height:118px}
+#classGame .cgQuiz .cgTitle h3{font-size:29px}
+#classGame .cgCompare>div{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin:5px 0}
+#classGame .cgChip{font-size:13px;line-height:1.6;margin:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#classGame .cgRow small{font-size:12px;line-height:1.35;color:#49453f}
+#classGame #cgPicked{flex-wrap:wrap;gap:4px;overflow-x:hidden;overflow-y:auto;max-height:92px}
+#classGame #cgPicked button{font-size:13px;min-height:42px;margin:0;padding:5px 10px;max-width:100%;flex:0 1 auto}
+#cgPicked:not(:empty){margin-bottom:6px}
+#classGame article>div,#classGame .cgTitle>div{min-width:0;overflow-wrap:anywhere}
+dialog#cgZoom:is(#cgZoom):is(#cgZoom):is(#cgZoom)[open]{display:grid!important;place-items:center;position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-height:100dvh!important;max-width:100vw!important;padding:0!important;margin:0!important;overflow:hidden;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;animation:none!important;transform:none!important}
+#cgZoom::before{display:none!important}
+#cgZoom::backdrop{background:rgba(18,17,14,.92)!important}
+#cgZoom img{display:block;width:auto;height:auto;max-width:96vw;max-height:calc(100dvh - 124px - env(safe-area-inset-top) - env(safe-area-inset-bottom));object-fit:contain;background:white}
+#cgZoom button{position:absolute;right:14px;top:calc(10px + env(safe-area-inset-top));width:44px;height:44px;padding:0;border:1px solid #ffffff66;background:#211f1b!important;color:white!important;border-radius:50%;font-size:26px}
+@media(max-width:700px){
+#classGame .cgTitle,#classGame .cgQuiz .cgTitle{grid-template-columns:84px minmax(0,1fr);gap:12px}
+#classGame .cgPhoto,#classGame .cgQuiz .cgPhoto{height:84px}
+#classGame .cgTitle h3,#classGame .cgQuiz .cgTitle h3{font-size:22px}
+#classGame .cgTitle small{font-size:12px}
+#classGame .cgRow{grid-template-columns:86px repeat(3,1fr)}
+#classGame .cgRow>span{font-weight:600}
+#classGame .cgRow small{font-weight:400}
+#classGame .cgChip{font-size:12px;padding:4px 8px}
+#classGame #cgPicked button{font-size:12px;padding:4px 7px}
+#classGame .cgQuiz progress{margin-bottom:8px}
+#classGame .cgQuiz p{margin:5px 0}
+}
+#classGame .cgCompare>div{display:grid;grid-template-columns:5.3em minmax(0,1fr);align-items:baseline}
+#classGame .cgCompare>div>div{display:flex;flex-wrap:wrap;gap:4px}
 </style><script>(()=>{
  const bank=[
  {
@@ -22036,7 +22071,9 @@ dialog#classGame:is(#classGame):is(#classGame):is(#classGame)[open]{max-height:1
  $('cardNav').firstElementChild.after(entry);
  const apps={Mat:'Mat',Reformer:'Reformer',Chair:'Chair',Trapeze:'Trapeze Table',Ladder:'Ladder Barrel',SpineCorrector:'Spine Corrector'};
  const escape=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
- const format=a=>a.map(x=>x.slice(0,-1)+' '+LEVELS[Number(x.at(-1))-1]).join(' · ')||'—';
+ const categoryName=code=>code+' '+(CATS.find(([id])=>id===code)?.[1]||'');
+ const bilingual=text=>text.replace(/STANDING|SEATED|UEWB|SLEI|SUEI|FBI|WB|SE(?![a-z])/g,k=>categoryName(k==='WB'?'UEWB':k));
+ const format=a=>a.map(x=>categoryName(x.slice(0,-1))+' '+LEVELS[Number(x.at(-1))-1]).join(' · ')||'—';
  const owner=()=>window.polestarCloud?.accountId;
  const get=id=>host.querySelector('#cg'+id);
  let filter,scroll,round,focusBefore,uid,rows,p,mode,app,search,question,picked,result,warning;
@@ -22064,17 +22101,20 @@ dialog#classGame:is(#classGame):is(#classGame):is(#classGame)[open]{max-height:1
   return '<div class="cgBar"><span>Polestar Pilates　/　分类游戏</span><button data-do="'+action+'">'+label+'</button></div>';
  }
  function title(q){
-  return '<div><small>'+q.app+'　/　#'+q.ids.join(' · #')+'</small><h3>'+escape(q.name)+'</h3><small>'+escape(q.cn)+'</small></div>';
+  const action=DATA.actions.find(a=>+a.id===q.id);
+  const src=DATA.practiceImages[action.images[0]?.key];
+  const image=src?'<button type="button" class="cgPhoto" aria-label="放大 '+escape(q.name)+' 示范图"><img loading="'+(question?'eager':'lazy')+'" decoding="async" src="'+escape(src)+'" alt="'+escape(q.cn)+'"></button>':'<small>暂无示范图</small>';
+  return '<div class="cgTitle">'+image+'<div><small>'+q.app+'　/　#'+q.ids.join(' · #')+'</small><h3>'+escape(q.name)+'</h3><small>'+escape(q.cn)+'</small></div></div>';
  }
  function compare(a,q,label){
   const chips=(arr,standard)=>arr.map(x=>{
    const hit=(standard?a:q.answer).includes(x);
    return '<span class="cgChip '+(hit?'cgHit':standard?'cgMiss':'cgExtra')+'">'+(hit?'✓ ':standard?'漏选 ':'错选 ')+escape(format([x]))+'</span>';
   }).join('');
-  return '<div class="cgCompare"><div>'+label+'　'+chips(a,false)+'</div><div>Excel 标准　'+chips(q.answer,true)+'</div></div>';
+  return '<div class="cgCompare"><div><span>'+label+'</span><div>'+chips(a,false)+'</div></div><div><span>Excel 标准</span><div>'+chips(q.answer,true)+'</div></div></div>';
  }
  function source(q){
-  return '<small>Sheet1 · '+(q.ref.join(' / ')||'无对应格')+(q.id===105?'　D60 / D61 均为 Out II，合并计一次':'')+(q.note?'　'+escape(q.note.join(' / ')):'')+'</small>';
+  return '<small>Sheet1 · '+(q.ref.join(' / ')||'无对应格')+(q.id===105?'　D60 / D61 均为 Out II，合并计一次':'')+(q.note?'　'+escape(bilingual(q.note.join(' / '))):'')+'</small>';
  }
  function overview(){
   const wrong=rows.filter(q=>q.status==='wrong');
@@ -22086,7 +22126,7 @@ dialog#classGame:is(#classGame):is(#classGame):is(#classGame)[open]{max-height:1
    '<div class="cgLead"><div><h2>Classification</h2><div>已核对 '+checked+'　错题 '+wrong.length+'　多组错题 '+wrong.filter(q=>q.answer.length>1).length+'</div><small>本机已练 '+p.total+' 次</small></div><button class="cgSun" data-do="start">'+(round.length?'继续练习 '+round.length+' / 10':'开始随机练习')+'　→</button></div>'+
    '<div class="cgTabs">'+Object.entries(groups).map(([k,v])=>'<button data-mode="'+k+'" aria-pressed="'+(mode===k)+'">'+v+' '+rows.filter(q=>match(q,k)).length+'</button>').join('')+'</div>'+
    '<div class="cgFilters"><input id="cgFind" type="search" placeholder="搜索动作或编号" aria-label="搜索动作" value="'+escape(search)+'"><select id="cgApp" aria-label="器械"><option value="">全部器械</option>'+Object.values(apps).map(x=>'<option '+(x===app?'selected':'')+'>'+x+'</option>').join('')+'</select><select id="cgType" aria-label="题型"><option value="">全部题型</option><option value="multi">多配对</option><option value="missing">有漏选</option><option value="extra">有错选</option></select><span id="cgCount"></span></div>'+
-   '<details><summary>判分规则与来源</summary>原始错题取自你的「我的分类」，练习记录按账号保存在本浏览器，答对后从练习错题移除。标准来自《北极星动作分类》Sheet1，WB 对应 UEWB，等级按字色及括注。系列合并各变式的全部配对，顺序不限。原记录冲突不计原分，有明确标准仍可练习。错题、多配对优先，答错后隔两题复习。</details>'+
+   '<details><summary>判分规则与来源</summary>原始错题取自你的「我的分类」，练习记录按账号保存在本浏览器，答对后从练习错题移除。标准来自《北极星动作分类》Sheet1，表内 WB（上肢承重）对应 UEWB 上肢承重，等级按字色及括注。系列合并各变式的全部配对，顺序不限。原记录冲突不计原分，有明确标准仍可练习。错题、多配对优先，答错后隔两题复习。</details>'+
    '<div id="cgList"></div>';
   function list(){
    const byType=q=>{
@@ -22100,7 +22140,7 @@ dialog#classGame:is(#classGame):is(#classGame):is(#classGame)[open]{max-height:1
    get('List').innerHTML=found.map(q=>{
     const last=p.items[q.id];
     return '<article><div>'+title(q)+(q.answer.length>1?'<span class="cgTag">多配对 · '+q.answer.length+' 组</span>':'')+'</div><div><b>'+groups[q.status]+(last?'　/　练习'+(last.ok?'正确':'待复习'):'')+'</b>'+
-     (q.why?'<p>'+q.why+'</p>'+q.values.map((a,i)=>a.length&&!a.some(x=>x.endsWith('0'))?'#'+q.ids[i]+' '+escape(format(a))+'<br>':'').join('')+(q.answer.length?'标准　'+format(q.answer)+'<br>':''):
+     (q.why?'<p>'+escape(bilingual(q.why))+'</p>'+q.values.map((a,i)=>a.length&&!a.some(x=>x.endsWith('0'))?'#'+q.ids[i]+' '+escape(format(a))+'<br>':'').join('')+(q.answer.length?'标准　'+format(q.answer)+'<br>':''):
       q.mine.length?compare(q.mine,q,'我的分类'):'<p>标准　'+format(q.answer)+'</p>')+
      (last&&!last.ok?compare(last.picked,q,'练习'):'')+source(q)+(q.answer.length?'<button class="cgOne" data-one="'+q.id+'">单题练习 ↗</button>':'')+'</div></article>';
    }).join('')||'<p>这里暂时没有动作。可查看全部或开始随机分类。</p>';
@@ -22119,11 +22159,27 @@ dialog#classGame:is(#classGame):is(#classGame):is(#classGame)[open]{max-height:1
   const q=question;
   host.innerHTML=header('back','← 返回总览')+'<div class="cgQuiz"><div class="cgBody"><div class="cgStep">本轮 '+(round.length+(result?0:1))+' / 10　'+(q.status==='wrong'||p.items[q.id]?.ok===false?'错题重练　':'')+(q.answer.length>1?'多配对':'单配对')+'</div><progress max="10" value="'+round.length+'"></progress>'+title(q)+
    (result?'<div role="status"><h4>'+(result.ok?'完全正确':result.missing.length<q.answer.length?'部分正确':'答错了')+'</h4>'+compare(picked,q,'本次')+source(q)+'</div>':
-   '<p>点选全部配对，系列含各变式。</p>'+CATS.map(([c,cn])=>'<div class="cgRow"><span>'+c+'<small>'+cn+'</small></span>'+LEVELS.map((v,i)=>'<button aria-pressed="false" aria-label="'+c+' '+v+'" data-pair="'+c+(i+1)+'">'+v+'</button>').join('')+'</div>').join(''))+
+   '<p>点选全部配对，系列含各变式。</p>'+CATS.map(([c,cn])=>'<div class="cgRow"><span>'+c+'<small>'+cn+'</small></span>'+LEVELS.map((v,i)=>'<button aria-pressed="false" aria-label="'+categoryName(c)+' '+v+'" data-pair="'+c+(i+1)+'">'+v+'</button>').join('')+'</div>').join(''))+
    '</div><div class="cgAction"><div id="cgPicked"></div>'+warning+'<button class="cgSun" id="cgSubmit" data-do="'+(result?(round.length===10?'summary':'start'):'submit')+'" '+(result?'':'disabled')+'>'+(result?(round.length===10?'本轮复盘　→':'下一题　→'):'提交答案')+'</button></div></div>';
   host.scrollTop=0;host.focus({preventScroll:true});
  }
+ const zoom=document.createElement('dialog');
+ zoom.id='cgZoom';zoom.setAttribute('aria-label','放大动作图');document.body.append(zoom);
+ let origin,photoTop,bodyTop;
+ function showPhoto(button){
+  const img=button.querySelector('img');
+  if(!img?.naturalWidth)return;
+  origin=button;photoTop=host.scrollTop;bodyTop=host.querySelector('.cgBody')?.scrollTop;
+  zoom.innerHTML='<button type="button" aria-label="关闭大图">×</button>';
+  const full=img.cloneNode();full.loading='eager';zoom.append(full);zoom.showModal();
+ }
+ zoom.onclick=e=>{if(e.target.tagName!=='IMG')zoom.close();};
+ zoom.onclose=()=>{zoom.replaceChildren();if(host.open){origin?.focus({preventScroll:true});host.scrollTop=photoTop;const body=host.querySelector('.cgBody');if(body)body.scrollTop=bodyTop;}origin=null;};
+ host.addEventListener('error',e=>{
+  if(e.target.matches('.cgPhoto img')){const btn=e.target.parentElement;btn.disabled=true;btn.textContent='图片暂不可用';}
+ },true);
  host.onkeydown=e=>{
+  if(e.target.closest('.cgPhoto'))return;
   if(e.key==='Enter'&&question&&get('Submit')&&!e.isComposing){e.preventDefault();e.stopPropagation();if(!e.repeat)get('Submit').click();}
  };
  host.onclick=e=>{
@@ -22131,6 +22187,7 @@ dialog#classGame:is(#classGame):is(#classGame):is(#classGame)[open]{max-height:1
   if(e.target===host&&(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)){host.close();return;}
   if(!uid||uid!==owner()){host.close();return;}
   const b=e.target.closest('button');if(!b)return;
+  if(b.matches('.cgPhoto')){showPhoto(b);return;}
   const {mode:m,do:act,pair}=b.dataset;
   if(m){scroll=0;mode=m;overview();}
   if(b.dataset.one){scroll=host.scrollTop;question=rows.find(q=>q.id===+b.dataset.one);picked=[];result=null;quiz();}
@@ -22142,7 +22199,7 @@ dialog#classGame:is(#classGame):is(#classGame):is(#classGame)[open]{max-height:1
   if(pair&&!result){
    picked=picked.includes(pair)?diff(picked,[pair]):[...picked,pair];
    b.setAttribute('aria-pressed',picked.includes(pair));get('Submit').disabled=!picked.length;
-   get('Picked').innerHTML=picked.map(x=>'<button data-undo="'+x+'">'+format([x])+' ×</button>').join('');get('Picked').scrollLeft=get('Picked').scrollWidth;
+   get('Picked').innerHTML=picked.map(x=>'<button data-undo="'+x+'">'+format([x])+' ×</button>').join('');get('Picked').scrollTop=get('Picked').scrollHeight;
   }
   if(act==='submit'&&!result&&picked.length){
    result=grade(picked,question.answer);p.last=question.id;p.total++;round.push({id:p.last,ok:result.ok});p.round=round.length===10?[]:round;
@@ -22153,7 +22210,7 @@ dialog#classGame:is(#classGame):is(#classGame):is(#classGame)[open]{max-height:1
   }
  };
  entry.onclick=open;
- host.onclose=()=>{if(host.open)return;host.replaceChildren();focusBefore?.focus({preventScroll:true});round=null;uid=rows=p=question=picked=result=null;if(location.hash==='#classification')history.replaceState(history.state,'',location.pathname+location.search);};
+ host.onclose=()=>{if(host.open)return;if(zoom.open)zoom.close();host.replaceChildren();focusBefore?.focus({preventScroll:true});round=null;uid=rows=p=question=picked=result=null;if(location.hash==='#classification')history.replaceState(history.state,'',location.pathname+location.search);};
  function link(){
   if(location.hash!=='#classification'||host.open)return;
   if(!owner()){if(!$('cloudDialog')?.open)$('cloudOpen')?.click();return;}
